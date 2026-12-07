@@ -20,7 +20,7 @@
   h1, h2, h3, main p, main li, main summary { text-shadow: 0 1px 12px rgba(0, 0, 0, .85); }
   h2, .problema h2, .cierre h2, .preguntas h2 { font-size: clamp(1.55rem, 6.7vw, 2rem); line-height: 1.14; letter-spacing: -0.02em; }
   h3 { font-size: 1.08rem; line-height: 1.25; }
-  .hero h1 { font-size: clamp(2.05rem, 9.6vw, 2.75rem); line-height: 1.06; }
+  .hero .hero__eslogan { font-size: clamp(2.05rem, 9.6vw, 2.75rem); line-height: 1.06; }
   .hero__sub { font-size: 1rem; line-height: 1.5; margin-block: 14px 20px; }
   main > section:not(.hero), .linea-servicio { padding-block: 64px; border-top: 0; }
   .problema__columnas, .llamada__texto, .planes__intro, .voces__nota, .linea-servicio__cabeza p, .creativos__lista p { font-size: .97rem; color: var(--texto-suave); }

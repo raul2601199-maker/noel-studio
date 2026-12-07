@@ -91,10 +91,17 @@
     ctx.drawImage(led, x - tamano / 2, y - tamano / 2, tamano, tamano);
   }
 
+  // 7-dic (Raul: "en el hero es muy bueno, pero pasando otras secciones abruma"): fuera del inicio
+  // el tunel se CALMA: deja de girar y de avanzar con el scroll, baja su luz y se queda quieto.
+  // calma = 0 en el inicio, 1 cuando ya se paso (sube suave en 0.7 pantallas).
+  const calmaDe = () => Math.max(0, Math.min(1, (scrollY - alto * 0.45) / (alto * 0.7)));
+  let calma = 0;
+
   function dibujar(tiempo) {
     fuerza += (metaFuerza - fuerza) * 0.05;
     velo += (metaVelo - velo) * 0.05;
-    const luz = Math.min(1.15, fuerza + velocidad * 0.25);
+    calma += (calmaDe() - calma) * 0.12;
+    const luz = Math.min(1.15, fuerza + velocidad * 0.25) * (1 - calma * 0.72);
     ctx.save();
     ctx.globalAlpha = 1;
     ctx.globalCompositeOperation = 'source-over';
@@ -111,7 +118,7 @@
     ctx.translate(finalX + (metaX - finalX) * inicio, alto * 0.5 + (metaY - alto * 0.5) * inicio);
     curva = 1 - inicio;
     // Vaiven suave igual que en computadora (antes en telefono giraba sin parar).
-    ctx.rotate(Math.sin(pos * 0.009) * 0.14);
+    ctx.rotate(Math.sin(pos * 0.009) * 0.14 * (1 - calma));
     ctx.globalCompositeOperation = 'lighter';
 
     const lejos = aros * SEPARACION;
@@ -121,7 +128,7 @@
       const z = (primero + i) * SEPARACION;
       const profundidad = z - pos;
       const vista = visibilidad(profundidad, lejos);
-      const corrida = Math.pow(0.5 + 0.5 * Math.sin(z * 0.2 - tiempo * 0.0042), 4);
+      const corrida = Math.pow(0.5 + 0.5 * Math.sin(z * 0.2 - tiempo * 0.0042), 4) * (1 - calma) + 0.3 * calma;
       const p = proyectar(0, 0, z);
       const radio = RADIO * p.zoom;
 
@@ -198,7 +205,7 @@
       }
       ctx.fillStyle = sombra;
       ctx.fillRect(0, 0, ancho, alto);
-      ctx.fillStyle = 'rgba(3,3,5,' + velo + ')';
+      ctx.fillStyle = 'rgba(3,3,5,' + Math.min(0.85, velo + calma * 0.2) + ')';
       ctx.fillRect(0, 0, ancho, alto);
     }
     ctx.restore();
@@ -206,13 +213,21 @@
 
   // 7-dic (auditoria): el tunel mide cuanto le cuesta cada cuadro; si el aparato es lento
   // (mas de 9 ms por cuadro en promedio) pasa a 30 cuadros por segundo y deja respirar al resto.
-  let ultimo = 0, costo = 0, medidos = 0, lento = false;
+  let ultimo = 0, costo = 0, medidos = 0, lento = false, deriva = 0, antes = 0, quieto = 0;
   function ciclo(tiempo) {
     requestAnimationFrame(ciclo);
     if (document.hidden || (lento && tiempo - ultimo < 30)) return;
+    // Ya calmado y sin cambios de luz: no se vuelve a pintar (cero trabajo mientras la gente lee).
+    const objetivo = calmaDe();
+    const asentado = objetivo === 1 && calma > 0.995 && Math.abs(metaFuerza - fuerza) < 0.004 && Math.abs(metaVelo - velo) < 0.004 && velocidad < 0.001;
+    if (asentado && quieto > 2) { antes = tiempo; return; }
+    quieto = asentado ? quieto + 1 : 0;
+    const paso = antes ? Math.min(64, tiempo - antes) : 16;
+    antes = tiempo;
     ultimo = tiempo;
     const t0 = performance.now();
-    const meta = scrollY * (ancho < 861 ? 0.09 : 0.055) + tiempo * 0.0016;
+    deriva += paso * 0.0016 * (1 - calma);
+    const meta = Math.min(scrollY, alto * 1.15) * (ancho < 861 ? 0.09 : 0.055) + deriva;
     const nuevo = pos + (meta - pos) * 0.09;
     velocidad += (Math.max(0, nuevo - pos) - velocidad) * 0.12;
     pos = nuevo;
