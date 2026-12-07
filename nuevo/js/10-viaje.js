@@ -58,9 +58,10 @@
     lienzo.height = alto * escala;
     ctx.setTransform(escala, 0, 0, escala, 0, 0);
     foco = Math.min(ancho, alto) * 0.95;
-    aros = movil ? 26 : 42;
-    focos = movil ? 18 : 36;
-    chispas = Array.from({ length: movil ? 14 : 70 }, () => ({
+    // Mismo tunel que en computadora: con menos luces por aro se veian bolitas sueltas.
+    aros = 42;
+    focos = 36;
+    chispas = Array.from({ length: movil ? 40 : 70 }, () => ({
       angulo: Math.random() * Math.PI * 2,
       radio: 5 + Math.random() * (RADIO - 6),
       z: Math.random() * aros * SEPARACION,
@@ -107,9 +108,9 @@
     }
     const finalX = ancho * (ancho < 861 ? 0.5 : 0.63);
     ctx.translate(finalX + (metaX - finalX) * inicio, alto * 0.5 + (metaY - alto * 0.5) * inicio);
-    const movil = ancho < 861;
     curva = 1 - inicio;
-    ctx.rotate(movil ? pos * 0.006 + Math.sin(pos * 0.02) * 0.25 : Math.sin(pos * 0.009) * 0.14);
+    // Vaiven suave igual que en computadora (antes en telefono giraba sin parar).
+    ctx.rotate(Math.sin(pos * 0.009) * 0.14);
     ctx.globalCompositeOperation = 'lighter';
 
     const lejos = aros * SEPARACION;

@@ -39,8 +39,8 @@
 /* 26-nov: servicios en compu = tarjeta grande de llamadas a la izquierda y las 4 restantes
    apiladas a la derecha (antes NFC iba sola a todo lo ancho con un hueco vacio). */
 @media (min-width: 761px) {
-  .servicios__mosaico { grid-template-rows: repeat(4, minmax(140px, auto)); }
-  .servicio--llamadas { grid-row: span 4; }
+  .servicios__mosaico { grid-template-rows: repeat(5, minmax(128px, auto)); }
+  .servicio--llamadas { grid-row: span 5; }
   .servicio--nfc { grid-column: auto; }
   .servicio:not(.servicio--llamadas) { padding: clamp(20px, 2.2vw, 30px) clamp(22px, 2.6vw, 34px); row-gap: 8px; }
 }

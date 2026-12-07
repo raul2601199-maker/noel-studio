@@ -24,7 +24,7 @@
 .servicio--llamadas { grid-row: span 3; justify-content: flex-end; color: var(--negro); background: var(--luz); text-shadow: none; }
 .servicio--llamadas h3 { font-size: clamp(1.9rem, 1.2rem + 3vw, 3.5rem); }
 .servicio--whatsapp { background: var(--panel); color: var(--blanco); }
-.servicio--web { color: var(--blanco); background: var(--panel-claro); }
+.servicio--web, .servicio--menu { color: var(--blanco); background: var(--panel-claro); }
 .precio { margin-top: auto; padding-top: 10px; font-weight: 700; }
 .servicio--llamadas .precio { margin-top: 0; }
 .extras { margin-top: 34px; border-top: 2px solid var(--blanco); }

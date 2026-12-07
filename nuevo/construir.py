@@ -79,6 +79,19 @@ PAGINAS = {
         "lcp": "demo-elgarage.webp",
         "pie": "¿Listo para empezar?",
     },
+    "menu-digital.html": {
+        "titulo": "Menú digital con pedidos por WhatsApp en Chihuahua | Noel Studio",
+        "descripcion": "Convierte tu menú en PDF o QR en una página donde tus clientes eligen, suman y te mandan el pedido completo a tu WhatsApp. Menú Básico desde 3,500 pesos y Menú Pro con panel y caja desde 5,500 pesos.",
+        "icono": "utensils-crossed",
+        "cabecera": ("Menú digital", "Que tu menú también tome pedidos.", "Tus clientes eligen, suman y te mandan el pedido completo a tu WhatsApp. Sin apps de reparto ni comisiones."),
+        "secciones": ["menu-digital", "preguntas", "cierre"],
+        "temas": ["menu", "general"],
+        "cierre": "Que tu menú venda solo.",
+        "cierre_boton": "Quiero mi menú",
+        "cierre_texto": "Mándame tu menú como lo tengas, en PDF o foto, y te enseño cómo quedaría antes de pagar.",
+        "pie": "¿Listo para empezar?",
+        "sin_desvanecer": True,
+    },
     "creativos.html": {
         "titulo": "Videos y diseño para negocios en Chihuahua | Noel Studio",
         "descripcion": "Videos para Reels y TikTok, video corporativo, diseño para campañas, logo, marca, catálogos y menús para negocios de Chihuahua. Precios desde 800 pesos.",
@@ -223,6 +236,9 @@ def main(publicar=False):
         despues = "\n".join(leer(RAIZ / "secciones" / f"{n}.html") for n in COMUNES_DESPUES)
         cuerpo = antes + '\n<main id="principal">\n' + principal + "\n</main>\n" + despues
         pagina = plantilla.replace("{{CUERPO}}", cuerpo)
+        if datos.get("sin_desvanecer"):
+            # Paginas con demos largas: el contenido nunca se desvanece al hacer scroll.
+            pagina = pagina.replace("<body>", "<body data-sin-desvanecer>", 1)
         pagina = pagina.replace("sitio.css", f"sitio.css?v={VERSION}").replace("sitio.js", f"sitio.js?v={VERSION}")
         esquema = esquema_preguntas(principal)
         pagina = pagina.replace("{{ESQUEMA}}\n", esquema + "\n" if esquema else "")

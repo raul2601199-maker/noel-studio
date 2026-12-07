@@ -31,6 +31,8 @@
   NS.mm.add(NS.escritorio, () => {
     const limpiar = [];
     secciones.forEach((seccion, i) => {
+      // Secciones con data-fijo (demos largas) no se encogen ni se desvanecen.
+      if (seccion.hasAttribute('data-fijo') || document.body.hasAttribute('data-sin-desvanecer')) return;
       const capas = [...seccion.children];
       const ultimo = i === secciones.length - 1;
       if (i > 0) {

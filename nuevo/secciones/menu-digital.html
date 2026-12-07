@@ -1,0 +1,258 @@
+<!--
+  ███╗   ██╗ ██████╗ ███████╗██╗
+  ████╗  ██║██╔═══██╗██╔════╝██║
+  ██╔██╗ ██║██║   ██║█████╗  ██║
+  ██║╚██╗██║██║   ██║██╔══╝  ██║
+  ██║ ╚████║╚██████╔╝███████╗███████╗
+  ╚═╝  ╚═══╝ ╚═════╝ ╚══════╝╚══════╝
+  ███████╗████████╗██╗   ██╗██████╗ ██╗ ██████╗
+  ██╔════╝╚══██╔══╝██║   ██║██╔══██╗██║██╔═══██╗
+  ███████╗   ██║   ██║   ██║██║  ██║██║██║   ██║
+  ╚════██║   ██║   ██║   ██║██║  ██║██║██║   ██║
+  ███████║   ██║   ╚██████╔╝██████╔╝██║╚██████╔╝
+  ╚══════╝   ╚═╝    ╚═════╝ ╚═════╝ ╚═╝ ╚═════╝
+  ──────── by Raúl · Chihuahua, MX ────────
+-->
+<section class="md" id="menu-digital" data-mundo="tenue" data-fijo data-menu-demo>
+  <div class="contenedor">
+    <header class="md__cabeza">
+      <p class="md__ceja"><span class="md__punto" aria-hidden="true"></span>Demo en vivo · pícale tú</p>
+      <h2 class="md__titulo" data-md-titulo>Tu cliente arma su pedido. Te llega completo a tu WhatsApp.</h2>
+      <p class="md__bajada"><strong>Menú Básico:</strong> tu menú se vuelve una página donde el cliente elige y suma, y el pedido te llega desglosado a tu WhatsApp. <strong>Menú Pro:</strong> además cae en tu panel, donde marcas lo agotado, mueves cada comanda y ves tus resultados, desde tu celular, tableta o compu. En el panel también llevas tu caja y ves tus ventas en gráficas. Arma un pedido y pícale a todo.</p>
+    </header>
+
+    <div class="md__escena" data-md-escena>
+      <svg class="md__cable" data-md-cable aria-hidden="true" preserveAspectRatio="none"><path data-md-ruta d=""/><circle data-md-chispa r="5"/></svg>
+
+      <div class="md__lado md__lado--cel">
+        <div class="md__cambio" role="group" aria-label="Comparar menús">
+          <button type="button" data-modo="pdf" aria-pressed="false">Antes: PDF</button>
+          <button type="button" data-modo="pagina" aria-pressed="true">Con Noel Studio</button>
+        </div>
+        <div class="md__cel" data-md-cel>
+          <div class="md__isla" aria-hidden="true"></div>
+          <div class="md__pantalla" data-vista="pagina">
+
+            <div class="md__pdf" aria-hidden="true">
+              <div class="md__pdf-barra"><span>‹</span><b>CRUJI MENU FINAL (2).pdf</b><span>⋯</span></div>
+              <div class="md__pdf-hoja">
+                <b>TENDERS</b><p>Clásicos 5pz ........ 139</p><p>Búfalo 5pz ........... 149</p><b>COMBOS</b><p>Combo Cruji ......... 189</p><p>Burger + papas ..... 165</p><b>BEBIDAS</b><p>Jamaica 1/2 L ........ 35</p><p>Refresco ............... 30</p><small>*Precios sujetos a cambio. Pedidos al 614…</small>
+              </div>
+              <p class="md__pdf-nota">Pellizca para hacer zoom</p>
+            </div>
+
+            <div class="md__app">
+              <div class="md__portada">
+                <img src="creativos/menu/burger.webp" alt="" width="900" height="672" loading="lazy" decoding="async">
+                <div class="md__marca"><span class="md__logo">C</span><div><strong>Cruji.</strong><small><i></i>Abierto · 25-35 min</small></div></div>
+              </div>
+              <nav class="md__chips" aria-label="Categorías del menú de ejemplo">
+                <button type="button" class="es" data-cat="todo">Todo</button>
+                <button type="button" data-cat="tenders">Tenders</button>
+                <button type="button" data-cat="combos">Combos</button>
+                <button type="button" data-cat="bebidas">Bebidas</button>
+              </nav>
+              <ul class="md__lista" data-md-lista>
+                <li data-cat="tenders" data-id="t1" data-nombre="Tenders clásicos 5 pz" data-precio="139"><figure><img src="creativos/menu/tender.webp" alt="" loading="lazy" decoding="async"></figure><div><strong>Tenders clásicos</strong><small>5 piezas · salsa a elegir</small><em>$139</em></div><div class="md__cant"><button type="button" data-menos aria-label="Quitar uno">−</button><output>0</output><button type="button" data-mas aria-label="Agregar tenders clásicos">+</button></div></li>
+                <li data-cat="tenders" data-id="t2" data-nombre="Tenders búfalo 5 pz" data-precio="149"><figure><img src="creativos/menu/bufalo.webp" alt="" loading="lazy" decoding="async"></figure><div><strong>Tenders búfalo</strong><small>Bañados en salsa búfalo</small><em>$149</em></div><div class="md__cant"><button type="button" data-menos aria-label="Quitar uno">−</button><output>0</output><button type="button" data-mas aria-label="Agregar tenders búfalo">+</button></div></li>
+                <li data-cat="combos" data-id="c1" data-nombre="Burger Cruji + papas" data-precio="165"><figure><img src="creativos/menu/burger.webp" alt="" loading="lazy" decoding="async"></figure><div><strong>Burger Cruji + papas</strong><small>Pollo crujiente y queso</small><em>$165</em></div><div class="md__cant"><button type="button" data-menos aria-label="Quitar uno">−</button><output>0</output><button type="button" data-mas aria-label="Agregar burger con papas">+</button></div></li>
+                <li data-cat="bebidas" data-id="b1" data-nombre="Agua de jamaica 1/2 L" data-precio="35"><figure class="md__vaso" aria-hidden="true"><i></i></figure><div><strong>Agua de jamaica</strong><small>Medio litro, hecha aquí</small><em>$35</em></div><div class="md__cant"><button type="button" data-menos aria-label="Quitar uno">−</button><output>0</output><button type="button" data-mas aria-label="Agregar agua de jamaica">+</button></div></li>
+              </ul>
+              <button type="button" class="md__carrito" data-md-carrito disabled><span class="md__carrito-n" data-md-n>0</span><span data-md-texto>Agrega algo del menú</span><b data-md-total></b></button>
+              <div class="md__hoja" data-md-hoja hidden>
+                <div class="md__hoja-asa" aria-hidden="true"></div>
+                <div class="md__hoja-cabeza"><b>Datos de tu pedido</b><button type="button" data-md-hoja-cerrar aria-label="Regresar al menú">×</button></div>
+                <label>A nombre de<input data-md-nombre autocomplete="off" placeholder="Tu nombre"></label>
+                <div class="md__opciones" data-md-tipo role="group" aria-label="Cómo lo quieres"><button type="button" aria-pressed="true" data-v="Domicilio">A domicilio</button><button type="button" aria-pressed="false" data-v="Recoger">Paso por él</button></div>
+                <label data-md-dir-l>Dirección<input data-md-dir autocomplete="off" placeholder="Calle, número y colonia"></label>
+                <div class="md__opciones" data-md-pago role="group" aria-label="Forma de pago"><button type="button" aria-pressed="true" data-v="Efectivo">Efectivo</button><button type="button" aria-pressed="false" data-v="Transferencia">Transferencia</button><button type="button" aria-pressed="false" data-v="Tarjeta al recibir">Tarjeta</button></div>
+                <label>Nota<input data-md-nota autocomplete="off" placeholder="Ej. sin cebolla, tocar en el portón"></label>
+                <button type="button" class="md__enviar" data-md-enviar><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.6-4.8A8.5 8.5 0 1 1 8 19.6z"/></svg><span>Enviar por WhatsApp</span><b data-md-enviar-total></b></button>
+              </div>
+            </div>
+
+            <div class="md__wa" data-md-wa hidden>
+              <div class="md__wa-barra"><span class="md__logo md__logo--chico">C</span><div><b>Cruji.</b><small>en línea</small></div></div>
+              <p class="md__burbuja" data-md-burbuja></p>
+              <p class="md__wa-ok" data-md-ok>✓✓ Recibido en el WhatsApp del negocio</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="md__lado md__lado--panel">
+        <p class="md__etiqueta-pro"><span>Menú Pro</span>Tu panel de pedidos · lo abres en el aparato que quieras</p>
+        <div class="md__panel" data-md-panel>
+          <div class="md__ventana"><i></i><i></i><i></i><span>panel.noelstudioweb.com/cruji</span></div>
+          <div class="md__app-panel">
+            <aside class="md__lateral">
+              <div class="md__ns"><span>NS</span><b>Noel Studio</b></div>
+              <nav class="md__tabs" role="tablist" aria-label="Secciones del panel de ejemplo">
+                <button type="button" role="tab" aria-selected="true" data-tab="pedidos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg><span>Pedidos</span><b class="md__globo" data-md-globo hidden>0</b></button>
+                <button type="button" role="tab" aria-selected="false" data-tab="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="6"/><circle cx="15" cy="12" r="3"/></svg><span>Disponibilidad</span></button>
+                <button type="button" role="tab" aria-selected="false" data-tab="caja"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="12" rx="2"/><path d="M3 11h18M7 15h3"/><path d="M8 7V4h8v3"/></svg><span>Caja</span></button>
+                <button type="button" role="tab" aria-selected="false" data-tab="resultados"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 16v-5M12 16V7M17 16v-8"/></svg><span>Ventas</span><i class="md__candado" aria-label="Con PIN de gerente">PIN</i></button>
+                <button type="button" role="tab" aria-selected="false" data-tab="agente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>Agente de IA</span></button>
+                <button type="button" role="tab" aria-selected="false" data-tab="accesos"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-3.5 3.6-5.5 6.5-5.5s5.5 2 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c1.8.8 3 2.5 3.5 5.2"/></svg><span>Usuarios</span></button>
+                <button type="button" role="tab" aria-selected="false" data-tab="sucursales"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Sucursales</span></button>
+              </nav>
+              <small>Desarrollado por Noel Studio</small>
+            </aside>
+            <div class="md__principal">
+              <div class="md__arriba">
+                <div><small>Estación de comandas · Centro</small><strong>Cruji.</strong></div>
+                <div class="md__herr">
+                  <button type="button" class="md__nuevo" data-md-nuevo><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Nuevo</button>
+                  <button type="button" class="md__herr-b" data-md-imprimir aria-label="Imprimir comandas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3h10v6M7 17H4v-8h16v8h-3M7 14h10v7H7z"/></svg></button>
+                  <span class="md__vivo" data-md-reloj>En línea</span>
+                </div>
+              </div>
+              <div class="md__kpis">
+                <div><span>Ventas de hoy</span><strong data-md-kpi="ventas">$4,870</strong></div>
+                <div><span>Pedidos de hoy</span><strong data-md-kpi="pedidos">31</strong></div>
+                <div><span>Ticket promedio</span><strong data-md-kpi="ticket">$157</strong></div>
+                <div class="vivo"><span>Por atender</span><strong data-md-kpi="atender">2</strong></div>
+              </div>
+
+              <div class="md__vistas">
+                <div class="md__vista" data-pane="pedidos" role="tabpanel">
+                  <div class="md__tablero">
+                    <div class="md__columna" data-col="nuevo"><h3>Nuevos <b data-md-cuenta="nuevo">0</b></h3><div class="md__pila" data-md-pila="nuevo"></div></div>
+                    <div class="md__columna" data-col="prep"><h3>Preparando <b data-md-cuenta="prep">0</b></h3><div class="md__pila" data-md-pila="prep"></div></div>
+                    <div class="md__columna" data-col="listo"><h3>Listos <b data-md-cuenta="listo">0</b></h3><div class="md__pila" data-md-pila="listo"></div></div>
+                  </div>
+                  <p class="md__nota-panel">Entregados hoy <b data-md-entregados>27</b> · Cancelar pide PIN de gerente y motivo · Si se va el internet, los cambios se guardan y se mandan al volver.</p>
+                </div>
+
+                <div class="md__vista" data-pane="menu" role="tabpanel" hidden>
+                  <div class="md__caja">
+                    <h3>Disponibilidad <small>toca para marcar agotado</small></h3>
+                    <ul class="md__dispo" data-md-dispo></ul>
+                    <p class="md__nota-panel">Lo que marques agotado desaparece de tu menú en línea y tu agente de IA deja de ofrecerlo. Míralo en el celular de al lado.</p>
+                  </div>
+                </div>
+
+                <div class="md__vista" data-pane="caja" role="tabpanel" hidden>
+                  <div class="md__caja-cabeza"><div><b>Caja abierta</b><small>Desde las 9:00 a.m. · Fondo inicial $500</small></div><div class="md__herr"><button type="button" class="md__herr-t" data-md-mov="retiro">− Retiro</button><button type="button" class="md__herr-t" data-md-mov="ingreso">+ Ingreso</button><button type="button" class="md__nuevo" data-md-arqueo>Hacer corte</button></div></div>
+                  <div class="md__res-datos md__res-datos--4">
+                    <div><span>Efectivo</span><strong data-md-cobro="efectivo">$2,340</strong></div>
+                    <div><span>Tarjeta</span><strong data-md-cobro="tarjeta">$1,610</strong></div>
+                    <div><span>Transferencia</span><strong data-md-cobro="transferencia">$920</strong></div>
+                    <div><span>Debe haber en caja</span><strong class="verde" data-md-esperado>$2,540</strong></div>
+                  </div>
+                  <div class="md__arqueo" data-md-arqueo-caja hidden>
+                    <div class="md__billetes" aria-hidden="true"><i>$500</i><i>$200</i><i>$200</i><i>$100</i><i>$50</i></div>
+                    <div class="md__arqueo-datos"><p><span>Esperado en efectivo</span><b data-md-arq="esperado">$0</b></p><p><span>Contado</span><b data-md-arq="contado">$0</b></p><p class="md__dif"><span>Diferencia</span><b data-md-arq="dif">$0</b></p></div>
+                    <div class="md__ticket80" data-md-ticket80 hidden></div>
+                  </div>
+                  <div class="md__caja"><h3>Movimientos de hoy</h3><ul class="md__movs" data-md-movs></ul></div>
+                </div>
+
+                <div class="md__vista" data-pane="resultados" role="tabpanel" hidden>
+                  <div class="md__pin" data-md-pin>
+                    <p><b>Ventas y resultados</b><small>Solo el gerente entra con su PIN</small></p>
+                    <div class="md__pin-puntos" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+                    <button type="button" class="md__nuevo" data-md-pin-entrar>Entrar con PIN</button>
+                  </div>
+                  <div class="md__res" data-md-res hidden>
+                    <div class="md__segmento" role="group" aria-label="Periodo"><button type="button" aria-pressed="false" data-per="hoy">Hoy</button><button type="button" aria-pressed="true" data-per="semana">Semana</button><button type="button" aria-pressed="false" data-per="mes">Mes</button></div>
+                    <div class="md__res-datos md__res-datos--4">
+                      <div><span>Vendido</span><strong data-md-v="total">$0</strong></div>
+                      <div><span>Pedidos</span><strong data-md-v="pedidos">0</strong></div>
+                      <div><span>Ticket promedio</span><strong data-md-v="ticket">$0</strong></div>
+                      <div><span>Contra el periodo pasado</span><strong class="verde" data-md-v="cambio">+0%</strong></div>
+                    </div>
+                    <div class="md__caja md__linea-caja"><h3>Ventas <small data-md-v="rango">esta semana</small></h3><svg class="md__linea" data-md-linea viewBox="0 0 600 170" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="md-area" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#4dff9a" stop-opacity=".35"/><stop offset="1" stop-color="#4dff9a" stop-opacity="0"/></linearGradient></defs><path class="area" d=""/><path class="trazo" d=""/><path class="antes" d=""/></svg><div class="md__ejes" data-md-ejes></div></div>
+                    <div class="md__abajo md__abajo--3">
+                      <div class="md__caja"><h3>Por canal</h3><div class="md__dona-caja"><svg class="md__dona" viewBox="0 0 42 42" data-md-dona aria-hidden="true"></svg><ul class="md__leyenda" data-md-leyenda></ul></div></div>
+                      <div class="md__caja"><h3>Pedidos por hora <small>hoy</small></h3><div class="md__grafica" data-md-grafica></div></div>
+                      <div class="md__caja"><h3>Lo más vendido</h3><ol class="md__top" data-md-top></ol></div>
+                    </div>
+                    <div class="md__res-datos">
+                      <div><span>Preparación promedio</span><strong>12 min</strong></div>
+                      <div><span>Entrega promedio</span><strong>24 min</strong></div>
+                      <div><span>Cancelados</span><strong>1 <small>· sin dirección</small></strong></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="md__vista" data-pane="agente" role="tabpanel" hidden>
+                  <div class="md__res-datos md__res-datos--4">
+                    <div><span>Llamadas hoy</span><strong>19</strong></div>
+                    <div><span>Contestadas</span><strong class="verde">19 de 19</strong></div>
+                    <div><span>Pedidos tomados</span><strong>11</strong></div>
+                    <div><span>Pasadas a ti</span><strong>2</strong></div>
+                  </div>
+                  <ul class="md__llamadas" data-md-llamadas>
+                    <li><button type="button" data-md-oir aria-label="Reproducir llamada de ejemplo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button><div><b>614 ··· 82 17 · 2:14 min</b><small>«Quiero dos órdenes de búfalo, una sin apio, para llevar a la colonia Centro.»</small><span class="md__onda" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div><em class="canal canal--tel">Pedido</em></li>
+                    <li><button type="button" data-md-oir aria-label="Reproducir llamada de ejemplo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button><div><b>614 ··· 40 09 · 0:48 min</b><small>«¿Hasta qué hora abren hoy y si tienen estacionamiento?»</small><span class="md__onda" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div><em class="canal canal--wa">Duda</em></li>
+                    <li><button type="button" data-md-oir aria-label="Reproducir llamada de ejemplo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button><div><b>614 ··· 77 31 · 1:32 min</b><small>«Quiero cotizar 40 combos para un evento el sábado.» Pasada al encargado.</small><span class="md__onda" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div><em class="canal canal--web">A ti</em></li>
+                  </ul>
+                </div>
+
+                <div class="md__vista" data-pane="accesos" role="tabpanel" hidden>
+                  <div class="md__accesos">
+                    <article><span class="md__avatar">T</span><div><b>Tableta de cocina</b><small>Entra con el correo de la estación</small><ul><li>Recibe y mueve pedidos</li><li>Marca lo agotado</li><li>Captura pedidos a mano</li></ul></div></article>
+                    <article><span class="md__avatar md__avatar--amar">G</span><div><b>Gerente</b><small>Entra con su PIN</small><ul><li>Ve resultados y cierra turno</li><li>Cancela con motivo</li><li>Revisa la bitácora de cambios</li></ul></div></article>
+                    <article><span class="md__avatar md__avatar--verde">D</span><div><b>Dueño</b><small>Panel principal desde su celular</small><ul><li>Ventas de todas las sucursales</li><li>Llamadas de su agente de IA</li><li>Estado de cada sistema</li></ul></div></article>
+                  </div>
+                </div>
+
+                <div class="md__vista" data-pane="sucursales" role="tabpanel" hidden>
+                  <div class="md__caja">
+                    <h3>Sucursales</h3>
+                    <div class="md__fila"><div><b>Centro</b><small>Av. Independencia · 3 nuevos, 1 preparando</small></div><span class="verde">Operando</span></div>
+                    <div class="md__fila"><div><b>Periférico de la Juventud</b><small>2 nuevos, 2 preparando</small></div><span class="verde">Operando</span></div>
+                    <div class="md__fila"><div><b>Nombre de Dios</b><small>Se abre en enero</small></div><span>Por activar</span></div>
+                  </div>
+                  <div class="md__caja">
+                    <h3>Sistemas</h3>
+                    <div class="md__fila"><b>Menú en línea</b><span class="verde">Activo</span></div>
+                    <div class="md__fila"><b>Agente de llamadas</b><span class="verde">Activo</span></div>
+                    <div class="md__fila"><b>Agente de WhatsApp</b><span class="verde">Activo</span></div>
+                    <div class="md__fila"><b>Tableta de cocina</b><span class="verde">Conectada</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="md__pos" data-md-pos hidden>
+            <div class="md__pos-caja" role="dialog" aria-label="Nuevo pedido de mostrador">
+              <header><div><b>Nuevo pedido</b><small>Mostrador · toca los platillos</small></div><button type="button" class="md__herr-b" data-md-pos-cerrar aria-label="Cerrar">×</button></header>
+              <div class="md__pos-cuerpo">
+                <div class="md__pos-productos" data-md-pos-prod></div>
+                <aside class="md__pos-ticket">
+                  <div class="md__opciones md__opciones--osc" data-md-pos-tipo role="group" aria-label="Tipo de pedido"><button type="button" aria-pressed="true" data-v="Comer aquí">Aquí</button><button type="button" aria-pressed="false" data-v="Recoger">Llevar</button><button type="button" aria-pressed="false" data-v="Domicilio">Domicilio</button></div>
+                  <ul class="md__pos-lista" data-md-pos-lista><li class="vacio">Sin platillos todavía</li></ul>
+                  <p class="md__pos-total"><span>Total</span><b data-md-pos-total>$0</b></p>
+                  <div class="md__pos-acciones" data-md-pos-acciones><button type="button" class="md__herr-t" data-md-pos-cocina disabled>Mandar a cocina</button><button type="button" class="md__nuevo" data-md-pos-cobrar disabled>Cobrar y mandar</button></div>
+                  <div class="md__metodos" data-md-pos-metodos hidden><button type="button" data-pm="efectivo">Efectivo</button><button type="button" data-pm="tarjeta">Tarjeta</button><button type="button" data-pm="transferencia">Transf.</button></div>
+                </aside>
+              </div>
+            </div>
+          </div>
+          <div class="md__aviso" data-md-aviso role="status" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="md__pie">
+      <p>Restaurante de ejemplo. El tuyo lleva tus platillos, tus fotos y tus precios. Los pedidos te llegan a tu WhatsApp sin comisiones por venta, y el mismo QR de tus mesas puede abrir tu menú nuevo.</p>
+      <div class="acciones">
+        <a class="btn btn--solido" href="{{WA}}?text=Hola,%20vi%20la%20demo%20del%20men%C3%BA%20con%20pedido%20y%20quiero%20uno%20para%20mi%20negocio">{{ICONO:message-circle}} Quiero esto en mi negocio</a>
+        <a class="btn btn--linea" href="#precio-menu">Ver precio</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="linea-servicio" id="precio-menu" data-mundo="tenue">
+  <div class="contenedor">
+    <div class="linea-servicio__cabeza">
+      <h2 data-aparece>Dos formas de tener tu menú.</h2>
+      <p>Empieza con el pedido directo a tu WhatsApp. Cuando tengas muchos pedidos, pásate al Pro y ordénalos en tu panel.</p>
+    </div>
+    <div class="grupo__planes planes__lista planes__lista--2"><article class="plan"><h3>Menú Básico</h3><p class="plan__cap">Pedidos a tu WhatsApp</p><p class="plan__precio">$3,500</p><p class="plan__extra">Pago único · Entrega de 1 a 2 días · Dominio y hosting aparte</p><ul><li>Tu menú con fotos, categorías y precios</li><li>Carrito con cantidades y total</li><li>El pedido te llega desglosado a tu WhatsApp</li><li>Sin comisiones por pedido</li><li>Tu mismo QR puede abrirlo</li></ul><a class="btn btn--linea" href="{{WA}}?text=Hola,%20me%20interesa%20el%20Men%C3%BA%20B%C3%A1sico">Lo quiero</a></article><article class="plan plan--destacado"><span class="plan__tag">Para más pedidos</span><h3>Menú Pro</h3><p class="plan__cap">Menú, pedidos y caja en un solo lugar</p><p class="plan__precio">Desde $5,500</p><p class="plan__extra">Pago único · Varía según tu negocio y sucursales</p><ul><li>Todo lo del Menú Básico</li><li>Los pedidos caen en tu panel</li><li>Captura pedidos de mostrador con botones</li><li>Marca lo agotado y se quita del menú al instante</li><li>Comandas por etapa: nuevo, preparando, listo</li><li>Caja: efectivo, tarjeta, transferencia y corte</li><li>Ventas en gráficas por día, hora, canal y producto</li><li>Varias sucursales en un solo lugar</li><li>Úsalo en celular, tableta o compu</li><li>Dominio por 1 año y 1 mes de hosting</li></ul><a class="btn btn--solido" href="{{WA}}?text=Hola,%20me%20interesa%20el%20Men%C3%BA%20Pro%20con%20panel">Quiero el Pro</a></article></div>
+    <p class="planes__nota">¿También quieres que alguien conteste tus llamadas y mensajes? Súmale tu <a href="llamadas.html">agente de llamadas</a> o tu <a href="whatsapp.html">agente de WhatsApp</a> y sus pedidos caen en el mismo panel.</p>
+  </div>
+</section>
