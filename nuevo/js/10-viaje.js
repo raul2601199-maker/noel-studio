@@ -46,7 +46,8 @@
 
   function ajustar() {
     const movil = innerWidth < 861;
-    const escala = Math.min(devicePixelRatio || 1, movil ? 1.5 : 2);
+    // 7-dic: en celular a 1x (las luces son difusas, no se nota) = la mitad de pixeles que pintar.
+    const escala = Math.min(devicePixelRatio || 1, movil ? 1 : 2);
     ancho = innerWidth;
     alto = lienzo.clientHeight;
     sombra = null;
@@ -203,31 +204,53 @@
     ctx.restore();
   }
 
+  // 7-dic (auditoria): el tunel mide cuanto le cuesta cada cuadro; si el aparato es lento
+  // (mas de 9 ms por cuadro en promedio) pasa a 30 cuadros por segundo y deja respirar al resto.
+  let ultimo = 0, costo = 0, medidos = 0, lento = false;
   function ciclo(tiempo) {
-    if (!document.hidden) {
-      const meta = scrollY * (ancho < 861 ? 0.09 : 0.055) + tiempo * 0.0016;
-      const nuevo = pos + (meta - pos) * 0.09;
-      velocidad += (Math.max(0, nuevo - pos) - velocidad) * 0.12;
-      pos = nuevo;
-      dibujar(tiempo);
-    }
     requestAnimationFrame(ciclo);
+    if (document.hidden || (lento && tiempo - ultimo < 30)) return;
+    ultimo = tiempo;
+    const t0 = performance.now();
+    const meta = scrollY * (ancho < 861 ? 0.09 : 0.055) + tiempo * 0.0016;
+    const nuevo = pos + (meta - pos) * 0.09;
+    velocidad += (Math.max(0, nuevo - pos) - velocidad) * 0.12;
+    pos = nuevo;
+    dibujar(tiempo);
+    if (medidos < 40) {
+      costo += performance.now() - t0;
+      if (++medidos === 40 && costo / 40 > 9) lento = true;
+    }
   }
 
+  // Primer cuadro al instante (el fondo nunca sale vacio) y el movimiento arranca con la primera
+  // señal de la persona: asi la carga inicial queda libre para el texto y los botones.
+  let andando = false;
+  const SENALES = ['scroll', 'pointerdown', 'pointermove', 'touchstart', 'keydown', 'wheel'];
+  function arrancar() {
+    if (andando) return;
+    andando = true;
+    SENALES.forEach((e) => removeEventListener(e, arrancar, true));
+    requestAnimationFrame(ciclo);
+  }
+  function cuadroQuieto() { if (!andando) dibujar(performance.now()); }
+
   ajustar();
-  addEventListener('load', ajustar);
-  document.fonts && document.fonts.ready.then(ajustar);
-  setTimeout(ajustar, 1600);
+  cuadroQuieto();
+  addEventListener('load', () => { ajustar(); cuadroQuieto(); });
+  document.fonts && document.fonts.ready.then(() => { ajustar(); cuadroQuieto(); });
+  setTimeout(() => { ajustar(); cuadroQuieto(); }, 1600);
   document.documentElement.classList.add('viaje');
   // En telefono la barra del navegador cambia el alto; solo importa el ancho.
   addEventListener('resize', () => {
     if (innerWidth !== anchoAnterior) {
       anchoAnterior = innerWidth;
       ajustar();
+      cuadroQuieto();
     }
   });
   anchoAnterior = innerWidth;
-  requestAnimationFrame(ciclo);
+  SENALES.forEach((e) => addEventListener(e, arrancar, { capture: true, passive: true }));
 
   window.NSViaje = {
     mundo(nombre) {

@@ -19,6 +19,12 @@
   const orbe = hero.querySelector('.orbe');
 
   function entrada() {
+    // 7-dic (auditoria): en celular el texto se ve desde el primer instante (antes salia invisible
+    // y Google media 5 s para "ver" la pagina). Solo el circulo hace una entrada suave, sin ocultarse.
+    if (innerWidth < 861) {
+      gsap.from(orbe, { scale: 0.86, duration: 1.2, ease: 'power2.out' });
+      return;
+    }
     SplitText.create(hero.querySelector('h1'), {
       type: 'lines,words',
       mask: 'lines',

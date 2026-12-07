@@ -113,7 +113,7 @@ PAGINAS = {
         "cierre": "Que cada mesa te traiga un cliente.",
         "cierre_boton": "Pedir mi muestra",
         "cierre_texto": "Te mando la muestra del diseño con tu marca antes de imprimir.",
-        "lcp": "tablilla-despues.webp",
+        "lcp": "nfc/tablilla-antes.webp",
         "pie": "¿Listo para empezar?",
     },
     "contacto.html": {
@@ -268,8 +268,33 @@ def main(publicar=False):
     css = "\n".join(leer(p) for p in archivos)
     (destino / "sitio.css").write_text(poner_datos(css), encoding="utf-8")
 
-    js = "\n".join(leer(p) for p in sorted((RAIZ / "js").glob("*.js")))
+    # 7-dic: GSAP va DENTRO de sitio.js (copias exactas de cdnjs 3.13.0, misma huella sha384):
+    # un solo archivo, del mismo dominio, sin esperar a otro servidor.
+    vendor = [RAIZ / "js" / "vendor" / f for f in ("gsap.min.js", "ScrollTrigger.min.js", "SplitText.min.js")]
+    js = "\n".join([leer(p) + ";" for p in vendor] + [leer(p) for p in sorted((RAIZ / "js").glob("*.js"))])
     (destino / "sitio.js").write_text(js, encoding="utf-8")
+
+    # 7-dic: sitio.css y sitio.js salen comprimidos (sin espacios ni comentarios) si esta esbuild
+    # en herramientas-web/ (npm i). Si no esta, quedan legibles y todo sigue funcionando.
+    esb = RAIZ.parent / "herramientas-web" / "node_modules" / ".bin" / "esbuild"
+    if esb.exists():
+        import subprocess
+        for nombre, extra in (("sitio.js", ["--target=es2019"]), ("sitio.css", [])):
+            f = destino / nombre
+            r = subprocess.run([str(esb), str(f), "--minify", "--legal-comments=none", "--log-level=error", *extra, f"--outfile={f}", "--allow-overwrite"], capture_output=True, text=True)
+            if r.returncode != 0:
+                raise SystemExit(f"No se pudo comprimir {nombre}:\n{r.stderr[:800]}")
+
+    # 7-dic (auditoria): el CSS va DENTRO de cada pagina (un viaje menos al servidor antes de pintar;
+    # con esto el celular paso de 97 a 100). sitio.css se sigue generando como respaldo.
+    css_final = (destino / "sitio.css").read_text(encoding="utf-8")
+    assert "</style" not in css_final
+    for archivo in PAGINAS:
+        f = destino / archivo
+        txt = f.read_text(encoding="utf-8")
+        txt, n = re.subn(r'<link rel="stylesheet" href="sitio\.css\?v=\d+">', lambda m: "<style>" + css_final + "</style>", txt, count=1)
+        assert n == 1, "no encontre el CSS en " + archivo
+        f.write_text(txt, encoding="utf-8")
 
     if publicar:
         import shutil

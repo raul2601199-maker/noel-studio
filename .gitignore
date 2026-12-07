@@ -35,3 +35,6 @@ assets/og-prueba-*.png
 assets/ChatGPT Image *
 assets/Noel Studio - banner cuadrado.png
 .gstack/
+
+# Minificador del sitio (se instala con npm i en herramientas-web)
+herramientas-web/node_modules/

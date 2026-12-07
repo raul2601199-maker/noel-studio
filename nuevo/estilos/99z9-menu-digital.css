@@ -488,3 +488,9 @@
 .md__pos * { text-shadow: none; }
 .md__etiqueta-pro { flex-wrap: wrap; }
 .md__etiqueta-pro span { white-space: nowrap; }
+
+/* 7-dic: en celular los dos botones no caben en un renglón; se apilan a todo lo ancho */
+@media (max-width: 560px) {
+  .md__pie .acciones { display: flex; flex-direction: column; align-items: stretch; gap: 10px; }
+  .md__pie .acciones .btn { width: 100%; justify-content: center; white-space: nowrap; }
+}

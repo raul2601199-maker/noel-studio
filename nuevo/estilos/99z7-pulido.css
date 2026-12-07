@@ -50,9 +50,17 @@
 @media (min-width: 861px) {
   .portafolio .carril { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 18px; width: auto; max-width: 1184px; margin-inline: auto; padding-inline: 0; overflow: visible; scroll-snap-type: none; }
   .portafolio .carril { width: calc(100% - 2 * clamp(16px, 4vw, 48px)); }
-  .portafolio .proyecto { grid-column: span 4; flex-basis: auto; }
+  .portafolio .proyecto { grid-column: span 3; flex-basis: auto; }
   .portafolio .proyecto--grande { grid-column: span 6; }
+  .portafolio .proyecto:not(.proyecto--grande):not(:has(.etiqueta--demo)) img { height: clamp(200px, 19vw, 260px); }
   .portafolio .proyecto:has(.etiqueta--demo) { grid-column: span 3; }
   .portafolio .proyecto img { width: 100%; height: clamp(220px, 24vw, 340px); object-fit: cover; }
   .portafolio .proyecto:has(.etiqueta--demo) img { height: clamp(170px, 15vw, 220px); }
+}
+
+/* 7-dic: la etiqueta nunca se parte en dos renglones (ej. "Sistema de operación" en tarjetas chicas del celular) */
+.proyecto .etiqueta { white-space: nowrap; max-width: calc(100% - 20px); }
+@media (max-width: 860px) {
+  .portafolio .carril .proyecto .etiqueta { font-size: .72rem; gap: 6px; }
+  .proyecto img[src*="demo-restaurante"] { object-position: 6% 50%; }
 }
