@@ -202,3 +202,7 @@ body:has(.cierre) .pie__banda { display: none; }
 html.viaje .resena--grande p { font-size: clamp(1.4rem, 1rem + 1.5vw, 2.4rem); line-height: 1.2; max-width: 30ch; }
 /* Titulo del inicio en compu: firme pero sin seis renglones gigantes. */
 @media (min-width: 861px) { .hero h1.hero__eslogan { font-size: clamp(2rem, .9rem + 2.5vw, 3.35rem); max-width: 18ch; } }
+
+/* 8-dic (Raul: "hazlo mas chico"): el titulo "Mismas llamadas, mismo dia. Otro resultado." era de 4 renglones enormes. */
+html.viaje .problema h2 { max-width: 19ch; font-size: clamp(2rem, 1rem + 2.5vw, 3.3rem); line-height: 1.04; }
+@media (max-width: 720px) { html.viaje .problema h2 { font-size: clamp(1.75rem, 7.2vw, 2.15rem); } }

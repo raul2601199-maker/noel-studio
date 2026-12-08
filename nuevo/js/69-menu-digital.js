@@ -555,7 +555,7 @@
       viajar(function () {
         ok.style.visibility = 'visible';
         entra({ folio: ++folio, cliente: nombre, canal: 'web', tipo: tipo, lineas: lineas, total: suma, tuyo: true, cambios: nota || null }, $('[data-md-cel]'));
-        if (window.fbq) fbq('trackCustom', 'DemoPedido', { value: suma, currency: 'MXN' });
+        if (window.fbq && tocado) fbq('trackCustom', 'DemoPedido', { value: suma, currency: 'MXN' }); // 8-dic: la demo automática no cuenta
         llegoAlPanel();
         setTimeout(function () {
           pedido = {};

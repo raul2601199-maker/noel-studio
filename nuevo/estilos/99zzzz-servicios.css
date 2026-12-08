@@ -1,0 +1,104 @@
+/*
+  ███╗   ██╗ ██████╗ ███████╗██╗
+  ████╗  ██║██╔═══██╗██╔════╝██║
+  ██╔██╗ ██║██║   ██║█████╗  ██║
+  ██║╚██╗██║██║   ██║██╔══╝  ██║
+  ██║ ╚████║╚██████╔╝███████╗███████╗
+  ╚═╝  ╚═══╝ ╚═════╝ ╚══════╝╚══════╝
+  ███████╗████████╗██╗   ██╗██████╗ ██╗ ██████╗
+  ██╔════╝╚══██╔══╝██║   ██║██╔══██╗██║██╔═══██╗
+  ███████╗   ██║   ██║   ██║██║  ██║██║██║   ██║
+  ╚════██║   ██║   ██║   ██║██║  ██║██║██║   ██║
+  ███████║   ██║   ╚██████╔╝██████╔╝██║╚██████╔╝
+  ╚══════╝   ╚═╝    ╚═════╝ ╚═════╝ ╚═╝ ╚═════╝
+  ──────── by Raúl · Chihuahua, MX ────────
+/* 8-dic: "Todo lo que hacemos por tu negocio" con mini escenas vivas: cada servicio ensena lo que hace.
+   Ciclo de 6 s, solo transform/opacity, y solo corre cuando la tarjeta se ve (.en-pantalla). */
+html.viaje .servicio .escena { grid-column: 1 / -1; position: relative; height: 96px; margin-bottom: 4px; overflow: hidden; border-radius: 14px; background: rgba(0, 0, 0, .32); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .07); }
+.escena * { animation-play-state: paused !important; }
+.servicio.en-pantalla .escena * { animation-play-state: running !important; }
+
+/* WhatsApp: llega la pregunta, escribe, contesta */
+.escena--wa { padding: 10px 12px; }
+html.viaje .servicio .escena--wa .burbuja { position: absolute; max-width: 78%; margin: 0; padding: 7px 11px; border-radius: 12px; font-size: .82rem; line-height: 1.2; opacity: 0; }
+.escena--wa .burbuja--entra { top: 10px; left: 12px; background: rgba(255, 255, 255, .1); color: var(--blanco); border-bottom-left-radius: 4px; animation: wa-entra 6s var(--curva) infinite; }
+.escena--wa .burbuja--sale { bottom: 10px; right: 12px; background: #1fa855; color: #fff; border-bottom-right-radius: 4px; animation: wa-sale 6s var(--curva) infinite; }
+.escena--wa .escribiendo { position: absolute; bottom: 14px; right: 14px; display: flex; gap: 4px; margin: 0; padding: 9px 11px; border-radius: 12px; background: rgba(31, 168, 85, .35); opacity: 0; animation: wa-escribe 6s infinite; }
+.escena--wa .escribiendo i { width: 5px; height: 5px; border-radius: 50%; background: #fff; animation: wa-punto .9s infinite; }
+.escena--wa .escribiendo i:nth-child(2) { animation-delay: .15s; } .escena--wa .escribiendo i:nth-child(3) { animation-delay: .3s; }
+@keyframes wa-entra { 0%, 4% { opacity: 0; transform: translateY(8px) scale(.96); } 10%, 88% { opacity: 1; transform: none; } 96%, 100% { opacity: 0; } }
+@keyframes wa-escribe { 0%, 14% { opacity: 0; } 18%, 34% { opacity: 1; } 38%, 100% { opacity: 0; } }
+@keyframes wa-sale { 0%, 36% { opacity: 0; transform: translateY(8px) scale(.96); } 42%, 88% { opacity: 1; transform: none; } 96%, 100% { opacity: 0; } }
+@keyframes wa-punto { 0%, 100% { transform: translateY(0); opacity: .5; } 50% { transform: translateY(-3px); opacity: 1; } }
+
+/* Web: el dominio carga y aparece la pagina */
+.escena--web .nav-mini { display: flex; align-items: center; gap: 5px; height: 26px; padding: 0 10px; background: rgba(255, 255, 255, .06); }
+.escena--web .nav-mini i { width: 7px; height: 7px; border-radius: 50%; background: rgba(255, 255, 255, .25); }
+.escena--web .nav-mini span { margin-left: 8px; padding: 2px 10px; border-radius: 99px; background: rgba(0, 0, 0, .35); color: var(--blanco); font-size: .72rem; font-weight: 600; }
+.escena--web .carga { height: 2px; background: var(--acento); transform-origin: 0 50%; transform: scaleX(0); animation: web-carga 6s var(--curva) infinite; }
+.escena--web .esqueleto { display: grid; grid-template-columns: 1.4fr 1fr; grid-template-rows: 14px 30px; gap: 7px; padding: 10px 12px; }
+.escena--web .esqueleto b { border-radius: 6px; background: rgba(255, 255, 255, .12); opacity: 0; animation: web-bloque 6s infinite; }
+.escena--web .esqueleto b:nth-child(1) { grid-column: 1 / -1; width: 60%; background: rgba(77, 255, 154, .45); }
+.escena--web .esqueleto b:nth-child(2) { animation-delay: .25s; }
+.escena--web .esqueleto b:nth-child(3) { animation-delay: .4s; background: rgba(77, 255, 154, .18); }
+@keyframes web-carga { 0% { transform: scaleX(0); opacity: 1; } 30% { transform: scaleX(1); opacity: 1; } 36%, 100% { transform: scaleX(1); opacity: 0; } }
+@keyframes web-bloque { 0%, 26% { opacity: 0; transform: translateY(6px); } 34%, 90% { opacity: 1; transform: none; } 98%, 100% { opacity: 0; } }
+
+/* Menu: platillos y llega el pedido */
+.escena--menu { display: flex; flex-direction: column; justify-content: center; gap: 6px; padding: 8px 10px; }
+.escena--menu .plato { display: grid; grid-template-columns: 30px 1fr 22px; align-items: center; gap: 9px; font-size: .8rem; font-weight: 600; color: var(--blanco); }
+.escena--menu img { width: 30px; height: 30px; border-radius: 8px; object-fit: cover; background: #2a2016; }
+.escena--menu em { width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; background: var(--blanco); color: #0b120e; font-style: normal; font-weight: 800; }
+.escena--menu .plato:nth-child(2) em { animation: menu-toque 6s infinite; }
+html.viaje .servicio .escena--menu .aviso { position: absolute; left: 10px; right: 10px; bottom: 8px; display: flex; align-items: center; justify-content: center; gap: 6px; margin: 0; padding: 7px 10px; border-radius: 10px; background: var(--acento); color: #06210f; font-size: .78rem; font-weight: 800; opacity: 0; transform: translateY(120%); animation: menu-aviso 6s var(--curva) infinite; }
+.escena--menu .aviso .icono { width: 14px; height: 14px; }
+@keyframes menu-toque { 0%, 22% { transform: none; } 26% { transform: scale(.8); box-shadow: 0 0 0 6px rgba(77, 255, 154, .4); } 32%, 100% { transform: none; box-shadow: none; } }
+@keyframes menu-aviso { 0%, 34% { opacity: 0; transform: translateY(120%); } 42%, 86% { opacity: 1; transform: none; } 94%, 100% { opacity: 0; transform: translateY(120%); } }
+
+/* Creativo: video corriendo */
+.escena--video img { width: 100%; height: 100%; object-fit: cover; animation: video-zoom 12s ease-in-out infinite alternate; }
+.escena--video .play { position: absolute; top: 50%; left: 50%; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; background: rgba(255, 255, 255, .9); box-shadow: 0 6px 18px rgba(0, 0, 0, .4); }
+.escena--video .play::after { content: ""; position: absolute; top: 11px; left: 13px; border-left: 11px solid #0b120e; border-top: 6px solid transparent; border-bottom: 6px solid transparent; }
+.escena--video .barra { position: absolute; left: 10px; right: 10px; bottom: 9px; height: 3px; border-radius: 3px; background: rgba(255, 255, 255, .25); overflow: hidden; }
+.escena--video .barra i { position: absolute; inset: 0; background: var(--acento); transform-origin: 0 50%; animation: video-avanza 6s linear infinite; }
+@keyframes video-zoom { from { transform: scale(1); } to { transform: scale(1.12); } }
+@keyframes video-avanza { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* NFC: el celular toca el letrero y salen ondas */
+.escena--nfc .tag { position: absolute; left: 22%; top: 50%; width: 44px; height: 44px; margin-top: -22px; display: grid; place-items: center; border-radius: 12px; background: rgba(77, 255, 154, .12); color: var(--acento); box-shadow: inset 0 0 0 1px rgba(77, 255, 154, .4); }
+.escena--nfc .tag .icono { width: 22px; height: 22px; }
+.escena--nfc .ola { position: absolute; left: calc(22% + 22px); top: 50%; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; border: 2px solid var(--acento); opacity: 0; animation: nfc-ola 3s ease-out infinite; }
+.escena--nfc .ola + .ola { animation-delay: .5s; }
+.escena--nfc .cel { position: absolute; right: 18%; top: 50%; width: 30px; height: 54px; margin-top: -27px; border-radius: 7px; background: linear-gradient(160deg, #e9eef0, #9aa3a8); box-shadow: inset 0 0 0 3px #1b1f22; animation: nfc-acerca 3s var(--curva) infinite; }
+@keyframes nfc-ola { 0%, 38% { opacity: 0; transform: scale(.6); } 42% { opacity: .9; } 80%, 100% { opacity: 0; transform: scale(2.1); } }
+@keyframes nfc-acerca { 0%, 6% { transform: translateX(0); } 38%, 62% { transform: translateX(-120%) rotate(-8deg); } 92%, 100% { transform: translateX(0); } }
+
+/* NFC en compu es una franja: la escena va a la izquierda */
+html.viaje .servicios .servicio--nfc { grid-template-columns: 180px auto minmax(0, 1fr) auto; }
+html.viaje .servicios .servicio--nfc .servicio__icono { display: none; }
+html.viaje .servicios .servicio--nfc .escena { grid-column: auto; height: 76px; margin: 0; }
+
+@media (prefers-reduced-motion: reduce) { .escena * { animation: none !important; opacity: 1 !important; transform: none !important; } .escena--wa .escribiendo { display: none; } }
+
+/* ---------- Celular: los 4 servicios del medio de dos en dos ---------- */
+@media (max-width: 760px) {
+  .aviso__wa { display: none; }
+  html.viaje .servicios__mosaico { grid-template-columns: 1fr 1fr !important; gap: 10px; }
+  html.viaje .servicio--llamadas, html.viaje .servicios .servicio--nfc { grid-column: 1 / -1 !important; }
+  html.viaje .servicio:not(.servicio--llamadas):not(.servicio--nfc) { display: flex; flex-direction: column; gap: 8px; padding: 12px 12px 14px; border-radius: 18px; }
+  html.viaje .servicio:not(.servicio--llamadas):not(.servicio--nfc) .servicio__icono, html.viaje .servicio:not(.servicio--llamadas):not(.servicio--nfc) > p { display: none; }
+  html.viaje .servicio:not(.servicio--llamadas) h3 { font-size: 1rem; line-height: 1.15; }
+  html.viaje .servicio:not(.servicio--llamadas) .precio { margin-top: auto; font-size: .84rem; white-space: nowrap; }
+  html.viaje .servicio .escena { width: 100%; align-self: stretch; flex: none; height: 92px; margin: 0; }
+  html.viaje .servicio .escena--wa .burbuja { font-size: .66rem !important; line-height: 1.2 !important; padding: 5px 8px; max-width: 88%; }
+  html.viaje .servicio .escena--wa .burbuja--entra { top: 8px; left: 8px; } html.viaje .servicio .escena--wa .burbuja--sale { bottom: 8px; right: 8px; }
+  .escena--web .nav-mini span { font-size: .62rem; padding: 2px 6px; margin-left: 4px; }
+  .escena--menu .plato { font-size: .72rem; gap: 6px; grid-template-columns: 26px 1fr 20px; }
+  .escena--menu img { width: 26px; height: 26px; }
+  .escena--menu em { width: 20px; height: 20px; }
+  html.viaje .servicio .escena--menu .aviso { left: 6px; right: 6px; font-size: .6rem !important; line-height: 1.2 !important; padding: 6px 4px; white-space: nowrap; }
+  html.viaje .servicios .servicio--nfc { display: grid !important; grid-template-columns: 110px 1fr !important; grid-template-rows: auto auto auto; column-gap: 14px; row-gap: 4px; padding: 12px !important; }
+  html.viaje .servicios .servicio--nfc .escena { grid-column: 1 !important; grid-row: 1 / span 3; height: 100%; min-height: 104px; }
+  html.viaje .servicios .servicio--nfc h3, html.viaje .servicios .servicio--nfc p, html.viaje .servicios .servicio--nfc .precio { grid-column: 2; justify-self: start; white-space: normal; }
+  html.viaje .servicios .servicio--nfc p { font-size: .85rem; }
+}

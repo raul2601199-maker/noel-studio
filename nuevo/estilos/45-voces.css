@@ -32,3 +32,6 @@
 .voces[data-fase="viva"] .prueba__hablar { color: var(--blanco); background: oklch(0.55 0.2 27); }
 .voces[data-fase="viva"] .prueba__estado { color: var(--blanco); font-weight: 600; }
 .prueba__hablar:disabled { opacity: .7; cursor: progress; }
+
+/* 8-dic: botón que aparece al terminar la llamada de prueba */
+.prueba__quiero[hidden] { display: none; }

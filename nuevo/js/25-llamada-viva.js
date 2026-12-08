@@ -20,6 +20,7 @@
   const estado = seccion.querySelector('[data-estado]');
   const voces = [...seccion.querySelectorAll('[data-voz-id]')];
   const inicial = estado.textContent;
+  const quiero = seccion.querySelector('[data-quiero]'); // 8-dic: al colgar aparece el botón para pedirlo por WhatsApp
   const SDK = 'https://cdn.jsdelivr.net/npm/retell-client-js-sdk@3.0.4/+esm';
   const SEGUNDOS = 300;
   let elegida = voces[0];
@@ -73,6 +74,7 @@
     boton.disabled = false;
     texto.textContent = 'Hablar con ' + elegida.dataset.nombre;
     mostrar(mensaje, 'fin');
+    if (quiero && /terminada/.test(mensaje)) quiero.hidden = false;
   }
 
   function colgar() {
@@ -117,6 +119,7 @@
         hooks: {
           onStatus(valor) {
             if (valor === 'live') {
+              if (window.fbq) fbq('trackCustom', 'DemoAgente', { voz: elegida.dataset.nombre });
               boton.disabled = false;
               texto.textContent = 'Colgar';
               contar();

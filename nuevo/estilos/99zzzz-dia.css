@@ -1,0 +1,70 @@
+/*
+  ███╗   ██╗ ██████╗ ███████╗██╗
+  ████╗  ██║██╔═══██╗██╔════╝██║
+  ██╔██╗ ██║██║   ██║█████╗  ██║
+  ██║╚██╗██║██║   ██║██╔══╝  ██║
+  ██║ ╚████║╚██████╔╝███████╗███████╗
+  ╚═╝  ╚═══╝ ╚═════╝ ╚══════╝╚══════╝
+  ███████╗████████╗██╗   ██╗██████╗ ██╗ ██████╗
+  ██╔════╝╚══██╔══╝██║   ██║██╔══██╗██║██╔═══██╗
+  ███████╗   ██║   ██║   ██║██║  ██║██║██║   ██║
+  ╚════██║   ██║   ██║   ██║██║  ██║██║██║   ██║
+  ███████║   ██║   ╚██████╔╝██████╔╝██║╚██████╔╝
+  ╚══════╝   ╚═╝    ╚═════╝ ╚═════╝ ╚═╝ ╚═════╝
+  ──────── by Raúl · Chihuahua, MX ────────
+/* 8-dic v2 "Mismo dia, dos finales" (Raul: "sigo sin entender la zona"): cada llamada sale una vez y un switch grande
+   cambia el resultado. Rojo = se perdio, verde = la atendio tu agente. Solo transform/opacity en los cambios. */
+.dosf__cabeza { display: block; }
+.dosf__guia { max-width: 46ch; margin-top: 16px; color: var(--texto-suave); font-size: 1.12rem; line-height: 1.5; }
+.dosf__guia strong { color: var(--blanco); }
+.dosf { margin-top: clamp(28px, 4vw, 44px); }
+
+/* Control: switch + marcador */
+.dosf__control { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 28px; margin-bottom: 22px; }
+.dosf__switch { position: relative; display: grid; grid-template-columns: 1fr 1fr; padding: 6px; border-radius: 18px; background: rgba(0, 0, 0, .35); border: 1px solid rgba(255, 255, 255, .12); }
+.dosf__switch button { position: relative; z-index: 1; display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 54px; padding: 0 22px; border: 0; border-radius: 13px; background: none; color: rgba(255, 255, 255, .62); font: 600 1.02rem 'Hanken Grotesk', sans-serif; cursor: pointer; white-space: nowrap; transition: color .3s; }
+.dosf__switch button .icono { width: 19px; height: 19px; }
+.dosf__switch button[aria-checked="true"] { color: #0b120e; }
+.dosf__bola { position: absolute; z-index: 0; top: 6px; bottom: 6px; left: 6px; width: calc(50% - 6px); border-radius: 13px; background: #ff6b7d; box-shadow: 0 8px 24px -6px rgba(255, 107, 125, .6); transition: transform .5s var(--curva), background-color .5s, box-shadow .5s; }
+.dosf[data-modo="con"] .dosf__bola { transform: translateX(100%); background: var(--acento); box-shadow: 0 8px 26px -6px var(--brillo); }
+.dosf__marcador { display: flex; align-items: center; gap: 12px; margin: 0; color: var(--texto-suave); font-size: .95rem; line-height: 1.25; }
+.dosf__marcador b { min-width: 1.1ch; font: 800 clamp(2.6rem, 2rem + 2vw, 3.6rem)/1 'Unbounded', sans-serif; color: #ff6b7d; transition: color .5s; }
+.dosf[data-modo="con"] .dosf__marcador b { color: var(--acento); text-shadow: 0 0 30px var(--brillo); }
+
+/* Las 4 llamadas */
+.dosf__lista { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
+.dosl { position: relative; display: flex; flex-direction: column; min-height: 230px; padding: 20px 18px 18px; border-radius: 20px; background: rgba(6, 10, 8, .55); border: 1px solid rgba(255, 107, 125, .28); overflow: hidden; transition: border-color .5s, box-shadow .5s; }
+.dosf[data-modo="con"] .dosl { border-color: rgba(77, 255, 154, .45); box-shadow: 0 0 0 1px rgba(77, 255, 154, .08), 0 20px 50px -30px var(--brillo); }
+.dosl__hora { margin: 0; color: var(--texto-suave); font: 600 .82rem 'Unbounded', sans-serif; letter-spacing: .02em; }
+.dosl__hora small { margin-left: 6px; padding: 3px 8px; border-radius: 99px; background: rgba(255, 255, 255, .08); font: 600 .72rem 'Hanken Grotesk', sans-serif; letter-spacing: .04em; text-transform: uppercase; }
+.dosl__quiere { margin: 10px 0 0; color: var(--blanco); font: 700 1.12rem/1.25 'Unbounded', sans-serif; letter-spacing: -0.01em; }
+/* el resultado: los dos finales ocupan el mismo lugar y se cruzan */
+.dosl__fin { position: absolute; left: 18px; right: 18px; bottom: 18px; display: grid; grid-template-columns: 42px 1fr; gap: 12px; align-items: start; transition: opacity .45s, transform .5s var(--curva); }
+.dosl__fin p { margin: 0; color: var(--texto-suave); font-size: .92rem; line-height: 1.35; }
+.dosl__fin b { display: block; margin-bottom: 3px; font: 700 1.02rem 'Hanken Grotesk', sans-serif; }
+.dosl__icono { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 12px; }
+.dosl__icono .icono { width: 20px; height: 20px; }
+.dosl__fin--sin b { color: #ff8a98; }
+.dosl__fin--sin .dosl__icono { background: rgba(255, 107, 125, .14); color: #ff8a98; }
+.dosl__fin--con b { color: var(--acento); }
+.dosl__fin--con .dosl__icono { background: var(--acento); color: #0b120e; }
+.dosl__fin--con { opacity: 0; transform: translateY(14px); }
+.dosf[data-modo="con"] .dosl__fin--sin { opacity: 0; transform: translateY(-14px); }
+.dosf[data-modo="con"] .dosl__fin--con { opacity: 1; transform: none; }
+.dosf[data-modo="con"] .dosl:nth-child(2) .dosl__fin { transition-delay: .08s; }
+.dosf[data-modo="con"] .dosl:nth-child(3) .dosl__fin { transition-delay: .16s; }
+.dosf[data-modo="con"] .dosl:nth-child(4) .dosl__fin { transition-delay: .24s; }
+.dosf .noche__pie { margin-top: 22px; }
+
+@media (max-width: 1000px) { .dosf__lista { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) {
+  .dosf__control { flex-direction: column; align-items: stretch; }
+  .dosf__switch button { min-height: 50px; padding: 0 10px; font-size: .95rem; gap: 7px; }
+  .dosf__marcador { justify-content: center; }
+  .dosf__lista { grid-template-columns: 1fr; gap: 10px; }
+  .dosl { min-height: 0; display: grid; grid-template-columns: 1fr; padding: 16px; }
+  .dosl__fin { position: relative; left: auto; right: auto; bottom: auto; grid-area: 3 / 1; margin-top: 14px; }
+  .dosl__fin--sin, .dosl__fin--con { grid-row: 3; grid-column: 1; }
+  .dosl__quiere { font-size: 1.05rem; }
+}
+@media (prefers-reduced-motion: reduce) { .dosl__fin, .dosf__bola { transition: none; } }

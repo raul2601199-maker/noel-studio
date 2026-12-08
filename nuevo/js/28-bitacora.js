@@ -6,5 +6,7 @@
 (function () {
   const tarjeta = document.querySelector(".servicio--llamadas");
   if (!tarjeta || !("IntersectionObserver" in window)) return;
-  new IntersectionObserver(([e]) => tarjeta.classList.toggle("en-pantalla", e.isIntersecting)).observe(tarjeta);
+  const ver = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle("en-pantalla", e.isIntersecting)));
+  // 8-dic: tambien las mini escenas de los demas servicios (solo se mueven cuando se ven)
+  document.querySelectorAll(".servicio").forEach((t) => ver.observe(t));
 })();
