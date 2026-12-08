@@ -19,11 +19,29 @@
 (function () {
   var EVENTOS = ['scroll', 'pointerdown', 'pointermove', 'touchstart', 'keydown', 'wheel'];
   var listo = false;
-  function arrancar() {
+  // Ojo (7-dic, "se traba al hacer scroll"): la primera interaccion casi siempre ES el scroll, y cargar
+  // Meta justo ahi daba un tiron. Ahora espera a que la persona deje de mover la pagina 1.2 s y a que
+  // el navegador este desocupado; la visita se cuenta igual.
+  var espera = null;
+  function cargarCuandoQuieto() {
+    clearTimeout(espera);
+    espera = setTimeout(function () {
+      if (listo) return;
+      listo = true;
+      EVENTOS.forEach(function (e) { removeEventListener(e, arrancar, true); });
+      (window.requestIdleCallback || function (f) { setTimeout(f, 1); })(nsPixelMeta, { timeout: 3000 });
+    }, 1200);
+  }
+  function arrancar(e) {
     if (listo) return;
-    listo = true;
-    EVENTOS.forEach(function (e) { removeEventListener(e, arrancar, true); });
-    nsPixelMeta();
+    // Un clic a WhatsApp o telefono no puede esperar: ahi se carga al momento.
+    if (e && e.type === 'pointerdown') {
+      listo = true;
+      EVENTOS.forEach(function (ev) { removeEventListener(ev, arrancar, true); });
+      nsPixelMeta();
+      return;
+    }
+    cargarCuandoQuieto();
   }
   EVENTOS.forEach(function (e) { addEventListener(e, arrancar, { capture: true, passive: true }); });
 })();

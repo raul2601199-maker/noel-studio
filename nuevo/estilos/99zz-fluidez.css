@@ -1,0 +1,60 @@
+/* 7-dic ("sigue trabandose el fondo"): el desenfoque tipo vidrio (backdrop-filter) sobre el tunel
+   animado obligaba a la tarjeta de video a re-desenfocar cada panel en CADA cuadro = tirones al
+   hacer scroll. Se cambia por fondos un poco mas solidos: se ven casi igual y no cuestan nada. */
+.nav::before { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: rgba(10, 11, 15, .82) !important; }
+.nav__panel { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+.problema__columnas p, .llamada__texto, .lista-simple, .giros__lista, .pasos li, .raul__rejilla > div, .resenas__par .resena, .acordeon, .linea-servicio__cabeza p, .creativos__lista, .contacto__datos, .planes__intro, .voces__nota {
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: rgba(12, 13, 18, .88);
+}
+.voces .voces__nota { background: none; }
+.agente-boton { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: rgba(12, 13, 18, .92) !important; }
+
+/* Tunel: se mueve en el inicio y al bajar se desvanece a negro (opacidad del lienzo, sin redibujar). */
+html.viaje { background: #030305; }
+.viaje-lienzo { will-change: opacity; }
+
+/* 7-dic "hoja que sube" (Raul): el inicio se queda FIJO con su tunel vivo y la siguiente seccion
+   sube encima como una pestaña, con esquinas redondas y filo verde brillante. Todo lo que sigue va
+   sobre esa hoja verde muy oscura (no negro). El movimiento lo hace el navegador (sticky): cero costo. */
+/* 7-dic (Raul: "el fondo sigue igual de seco, no tiene nada"): la hoja es UNA pieza continua (.hoja)
+   con profundidad SIN movimiento: auroras verdes repartidas a lo largo, reticula de puntos tenue,
+   aros grandes que hacen eco del tunel y grano fino. Todo se pinta una vez (cero costo al hacer scroll). */
+:root {
+  --hoja: #0a2418; --hoja-panel: rgba(4, 18, 11, .84); --hoja-linea: rgba(77, 255, 154, .16);
+  --grano: url("creativos/grano.webp"); /* imagen de grano lista (antes filtro SVG que el navegador calculaba al cargar) */
+  --aros: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 1000' fill='none' stroke='%234dff9a'%3E%3Ccircle cx='500' cy='500' r='490' stroke-opacity='.10'/%3E%3Ccircle cx='500' cy='500' r='400' stroke-opacity='.13'/%3E%3Ccircle cx='500' cy='500' r='318' stroke-opacity='.16'/%3E%3Ccircle cx='500' cy='500' r='246' stroke-opacity='.19'/%3E%3Ccircle cx='500' cy='500' r='184' stroke-opacity='.22'/%3E%3Ccircle cx='500' cy='500' r='132' stroke-opacity='.24'/%3E%3Ccircle cx='500' cy='500' r='90' stroke-opacity='.26'/%3E%3C/svg%3E");
+}
+html.viaje main > section:first-child { position: sticky; top: var(--tapa, 0px); z-index: 0; }
+html.viaje .hoja {
+  position: relative; z-index: 1; isolation: isolate;
+  border-radius: 36px 36px 0 0;
+  background-color: var(--hoja);
+  background-image:
+    var(--grano),
+    radial-gradient(ellipse 46% 34% at 90% 28%, rgba(77, 255, 154, .13), transparent 72%),
+    radial-gradient(ellipse 42% 30% at 6% 72%, rgba(24, 214, 140, .11), transparent 72%),
+    radial-gradient(ellipse 70% 420px at 50% 0, rgba(77, 255, 154, .26), transparent 75%);
+  background-size: 160px 160px, 100% 1700px, 100% 1700px, 100% 100%;
+  background-repeat: repeat, repeat-y, repeat-y, no-repeat;
+  background-position: 0 0, 0 0, 0 0, 0 0;
+  box-shadow: 0 -1px 0 rgba(77, 255, 154, .7), 0 -22px 60px -14px rgba(77, 255, 154, .45), 0 -60px 120px -40px rgba(77, 255, 154, .25);
+}
+html.viaje .hoja::before {
+  content: ""; position: absolute; top: 0; left: 50%; z-index: 2; width: min(420px, 60%); height: 2px; translate: -50% 0; border-radius: 2px;
+  background: linear-gradient(90deg, transparent, #4dff9a, transparent); box-shadow: 0 0 18px 2px rgba(77, 255, 154, .7); pointer-events: none;
+}
+html.viaje .hoja > *, html.viaje .hoja .pin-spacer > section { background-color: transparent; }
+/* Radares (js/12-radar.js): fijos en su lugar de la pagina, detras del contenido; no ocupan espacio. */
+.hoja__radar { position: absolute; z-index: 0; display: block; pointer-events: none; }
+html.viaje .hoja { overflow-x: clip; }
+html.viaje .hoja > :not(.hoja__radar) { position: relative; z-index: 1; }
+html.viaje .pie { position: relative; z-index: 1; background: #061a10; border-top: 1px solid var(--hoja-linea); }
+@media (max-width: 860px) {
+  html.viaje .hoja { border-radius: 26px 26px 0 0; background-size: 160px 160px, 100% 1300px, 100% 1300px, 100% 100%; }
+}
+
+/* 7-dic (Raul: "que sea muy solido el fondo despues del hero"): hoja esmeralda pareja y paneles
+   en verde mas profundo con filo verde, en vez de gris-azul sobre negro. */
+html.viaje .hoja .problema__columnas p, html.viaje .hoja .llamada__texto, html.viaje .lista-simple, html.viaje .giros__lista, html.viaje .pasos li, html.viaje .raul__rejilla > div, html.viaje .resenas__par .resena, html.viaje .acordeon, html.viaje .linea-servicio__cabeza p, html.viaje .creativos__lista, html.viaje .contacto__datos, html.viaje .planes__intro {
+  background: var(--hoja-panel); border-color: var(--hoja-linea);
+}

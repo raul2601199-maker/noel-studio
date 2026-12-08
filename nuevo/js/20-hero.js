@@ -27,7 +27,6 @@
     }
     SplitText.create(hero.querySelector('.hero__eslogan'), {
       type: 'lines,words',
-      aria: 'none', // es un <p>: sin aria-label (prohibido en parrafos); el lector lee las palabras tal cual
       mask: 'lines',
       linesClass: 'linea',
       autoSplit: true,

@@ -1,0 +1,48 @@
+/*
+  ███╗   ██╗ ██████╗ ███████╗██╗
+  ████╗  ██║██╔═══██╗██╔════╝██║
+  ██╔██╗ ██║██║   ██║█████╗  ██║
+  ██║╚██╗██║██║   ██║██╔══╝  ██║
+  ██║ ╚████║╚██████╔╝███████╗███████╗
+  ╚═╝  ╚═══╝ ╚═════╝ ╚══════╝╚══════╝
+  ███████╗████████╗██╗   ██╗██████╗ ██╗ ██████╗
+  ██╔════╝╚══██╔══╝██║   ██║██╔══██╗██║██╔═══██╗
+  ███████╗   ██║   ██║   ██║██║  ██║██║██║   ██║
+  ╚════██║   ██║   ██║   ██║██║  ██║██║██║   ██║
+  ███████║   ██║   ╚██████╔╝██████╔╝██║╚██████╔╝
+  ╚══════╝   ╚═╝    ╚═════╝ ╚═════╝ ╚═╝ ╚═════╝
+  ──────── by Raúl · Chihuahua, MX ────────
+*/
+/* 7-dic: celular de las dos secciones rediseñadas (va al final de los estilos de celular). */
+@media (max-width: 860px) {
+  html.viaje .problema h2 em { display: inline; }
+  html.viaje .dia__total { padding: 16px 14px 14px; }
+  html.viaje .dia__tabla { padding: 6px 14px 12px; }
+
+  html.viaje .servicios__mosaico { display: grid; grid-template-columns: 1fr; gap: 12px; overflow: visible; }
+  html.viaje .servicio, html.viaje .servicio--llamadas, html.viaje .servicio--nfc { grid-column: auto; grid-row: auto; width: auto; min-width: 0; flex: none; }
+  html.viaje .servicio--llamadas { min-height: 340px; }
+  html.viaje .servicios .servicio--nfc { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+  html.viaje .servicio--llamadas { min-height: 0; padding-top: 66px; }
+  html.viaje .onda { position: static; translate: none; width: 100%; height: 70px; margin: 4px 0 10px; }
+}
+/* Mismas llamadas en celular: la hora arriba y los dos finales uno debajo del otro. */
+@media (max-width: 860px) {
+  .problema__cabeza { grid-template-columns: 1fr; gap: 18px; }
+  .noche { --rail: 0px; margin-top: 34px; }
+  .noche__titulos { display: none; }
+  .noche__lista::before { display: none; }
+  .noche__fila { grid-template-columns: 1fr; gap: 8px; padding: 14px; border-radius: 20px; background: rgba(4, 18, 11, .5); box-shadow: inset 0 0 0 1px var(--hoja-linea); }
+  .noche__fila > .noche__hora { grid-area: 1 / 1; }
+  .noche__fila > .caso--sin { grid-area: 2 / 1; }
+  .noche__fila > .caso--con { grid-area: 3 / 1; }
+  .noche__hora { grid-auto-flow: column; justify-content: start; gap: 10px; text-align: left; }
+  .noche__hora::before { margin: 0; }
+  .noche__hora small { max-width: none; }
+  .caso { padding: 14px; }
+  .caso__titulo { font-size: 1rem; }
+  .caso--par { grid-template-columns: 1fr; }
+  .noche__marcador { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .marca--con { grid-column: 2; }
+  .marca { flex-direction: column; gap: 4px; padding: 14px; }
+}

@@ -1,0 +1,204 @@
+/*
+  ███╗   ██╗ ██████╗ ███████╗██╗
+  ████╗  ██║██╔═══██╗██╔════╝██║
+  ██╔██╗ ██║██║   ██║█████╗  ██║
+  ██║╚██╗██║██║   ██║██╔══╝  ██║
+  ██║ ╚████║╚██████╔╝███████╗███████╗
+  ╚═╝  ╚═══╝ ╚═════╝ ╚══════╝╚══════╝
+  ███████╗████████╗██╗   ██╗██████╗ ██╗ ██████╗
+  ██╔════╝╚══██╔══╝██║   ██║██╔══██╗██║██╔═══██╗
+  ███████╗   ██║   ██║   ██║██║  ██║██║██║   ██║
+  ╚════██║   ██║   ██║   ██║██║  ██║██║██║   ██║
+  ███████║   ██║   ╚██████╔╝██████╔╝██║╚██████╔╝
+  ╚══════╝   ╚═╝    ╚═════╝ ╚═════╝ ╚═╝ ╚═════╝
+  ──────── by Raúl · Chihuahua, MX ────────
+*/
+/* 7-dic: rediseño de "Mismas llamadas" y "Todo lo que hacemos" sobre la hoja esmeralda.
+   Va al final de todo para no pelear con los parches viejos. */
+
+/* ───────── MISMAS LLAMADAS: "la misma noche, dos finales" ─────────
+   Cabecera (titulo | texto + pasos) y un tablero con linea de tiempo al centro:
+   a la izquierda lo que se pierde (apagado), a la derecha lo que atiende el agente (encendido). */
+html.viaje .problema h2 { color: var(--blanco); max-width: 12ch; }
+html.viaje .problema h2 em { display: block; color: var(--acento); text-shadow: 0 0 40px rgba(77, 255, 154, .35); }
+.problema__cabeza { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(28px, 5vw, 80px); align-items: end; }
+.problema__intro .problema__texto { margin: 0 0 26px; max-width: 46ch; color: var(--texto-suave); font-size: 1.08rem; }
+.problema__intro .problema__texto strong { color: var(--blanco); }
+
+.noche { --sin: #ff8a8a; --rail: 128px; margin-top: clamp(44px, 6vw, 76px); }
+.noche__titulos { display: grid; grid-template-columns: 1fr var(--rail) 1fr; margin: 0 0 14px; }
+.noche__lado { display: inline-flex; align-items: center; gap: 9px; font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.noche__lado::before { content: ""; width: 8px; height: 8px; border-radius: 50%; }
+.noche__lado--sin { color: var(--sin); }
+.noche__lado--sin::before { background: var(--sin); }
+.noche__lado--con { grid-column: 3; color: var(--acento); }
+.noche__lado--con::before { background: var(--acento); box-shadow: 0 0 10px var(--acento); }
+
+.noche__lista { position: relative; display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+/* la linea de tiempo: del rojo apagado al verde */
+.noche__lista::before { content: ""; position: absolute; top: 6px; bottom: 6px; left: 50%; width: 2px; translate: -50% 0; border-radius: 2px; background: linear-gradient(rgba(77, 255, 154, .15), rgba(77, 255, 154, .55)); }
+.noche__fila { display: grid; grid-template-columns: 1fr var(--rail) 1fr; align-items: stretch; }
+.noche__fila > .caso--sin { grid-area: 1 / 1; }
+.noche__fila > .noche__hora { grid-area: 1 / 2; }
+.noche__fila > .caso--con { grid-area: 1 / 3; }
+.noche__hora { position: relative; z-index: 1; display: grid; align-content: center; justify-items: center; gap: 4px; color: var(--blanco); font-size: .9rem; font-weight: 700; font-variant-numeric: tabular-nums; text-align: center; }
+.noche__hora::before { content: ""; width: 12px; height: 12px; margin-bottom: 4px; border-radius: 50%; background: var(--hoja, #0a2418); box-shadow: 0 0 0 2px var(--acento), 0 0 14px rgba(77, 255, 154, .6); }
+.noche__hora small { max-width: 11ch; color: var(--acento); font-size: .68rem; font-weight: 700; letter-spacing: .06em; line-height: 1.25; text-transform: uppercase; }
+
+.caso { display: grid; grid-template-columns: 40px 1fr; column-gap: 14px; align-content: center; padding: 18px 20px; border-radius: 18px; }
+.caso p { margin: 0; }
+.caso__icono { grid-row: span 3; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; }
+.caso__icono .icono { width: 19px; height: 19px; }
+.caso__dato { font-size: .74rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.caso__titulo { margin-top: 2px !important; font-family: 'Unbounded', sans-serif; font-size: 1.08rem; font-weight: 700; letter-spacing: -.01em; }
+.caso__fin { margin-top: 4px !important; font-size: .92rem; line-height: 1.4; }
+
+.caso--sin { color: rgba(225, 240, 231, .55); background: rgba(3, 12, 8, .55); box-shadow: inset 0 0 0 1px rgba(255, 138, 138, .14); }
+.caso--sin .caso__icono { color: var(--sin); background: rgba(255, 138, 138, .1); }
+.caso--sin .caso__dato { color: var(--sin); }
+.caso--sin .caso__titulo { color: rgba(240, 245, 242, .78); text-decoration: line-through; text-decoration-color: rgba(255, 138, 138, .55); text-decoration-thickness: 1.5px; }
+
+.caso--con { color: var(--texto-suave); background: linear-gradient(135deg, rgba(77, 255, 154, .16), rgba(77, 255, 154, .05)); box-shadow: inset 0 0 0 1px rgba(77, 255, 154, .4), 0 20px 44px -28px rgba(77, 255, 154, .6); }
+.caso--con .caso__icono { color: #04210f; background: var(--acento); }
+.caso--con .caso__dato { color: var(--acento); }
+.caso--con .caso__titulo { color: var(--blanco); }
+.caso--par { grid-template-columns: 1fr 1fr; gap: 12px; padding: 10px; }
+.caso--par > div { display: grid; grid-template-columns: 40px 1fr; column-gap: 12px; align-content: center; padding: 10px 10px; border-radius: 12px; background: rgba(4, 18, 11, .4); }
+
+.noche__marcador { display: grid; grid-template-columns: 1fr var(--rail) 1fr; margin-top: 14px; }
+.marca { display: flex; align-items: baseline; gap: 12px; margin: 0; padding: 18px 22px; border-radius: 18px; }
+.marca b { font-family: 'Unbounded', sans-serif; font-size: clamp(1.8rem, 1.2rem + 1.6vw, 2.6rem); line-height: 1; }
+.marca span { font-size: .8rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.marca--sin { color: var(--sin); background: rgba(3, 12, 8, .55); box-shadow: inset 0 0 0 1px rgba(255, 138, 138, .18); }
+.marca--con { grid-column: 3; color: #04210f; background: var(--acento); box-shadow: 0 26px 50px -24px rgba(77, 255, 154, .8); }
+.marca--con * { text-shadow: none !important; }
+.noche__pie { display: flex; justify-content: space-between; align-items: center; gap: 14px; margin-top: 14px; padding: 16px 20px; border-radius: 16px; color: var(--blanco); text-decoration: none; background: rgba(77, 255, 154, .08); box-shadow: inset 0 0 0 1px rgba(77, 255, 154, .28); transition: background .2s; }
+.noche__pie strong { color: var(--acento); }
+.noche__pie:hover { background: rgba(77, 255, 154, .16); }
+
+/* Entrada al hacer scroll (js/31-noche.js agrega .es-visible): primero se pierde, luego se enciende. */
+.noche.js-noche [data-noche-fila] .caso--sin, .noche.js-noche [data-noche-fila] .caso--con, .noche.js-noche .noche__marcador .marca { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s cubic-bezier(.2, .7, .2, 1); }
+.noche.js-noche [data-noche-fila] .caso--con, .noche.js-noche .noche__marcador .marca--con { transition-delay: .35s; }
+.noche.js-noche [data-noche-fila].es-visible .caso--sin, .noche.js-noche [data-noche-fila].es-visible .caso--con, .noche.js-noche .noche__marcador.es-visible .marca { opacity: 1; transform: none; }
+
+/* ───────── TODO LO QUE HACEMOS ───────── */
+html.viaje .servicios__mosaico {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: none; grid-auto-rows: auto; gap: 16px;
+  perspective: none;
+}
+html.viaje .servicio { position: relative; gap: 10px; padding: clamp(22px, 2.4vw, 32px); border-radius: 22px; color: var(--blanco); background: var(--hoja-panel); box-shadow: inset 0 0 0 1px var(--hoja-linea); transform: none; transition: transform .25s var(--curva), box-shadow .25s var(--curva); }
+html.viaje .servicio:hover { transform: translateY(-4px); box-shadow: inset 0 0 0 1px rgba(77, 255, 154, .45), 0 24px 50px -30px rgba(77, 255, 154, .45); }
+html.viaje .servicio h3 { font-size: clamp(1.15rem, .95rem + .6vw, 1.45rem); }
+html.viaje .servicio p { color: rgba(225, 240, 231, .72); font-size: .98rem; }
+html.viaje .servicio .precio { display: inline-flex; align-items: center; gap: 8px; color: var(--acento); }
+html.viaje .servicio .precio .icono { transition: transform .25s var(--curva); }
+html.viaje .servicio:hover .precio .icono { transform: translateX(4px); }
+html.viaje .servicio__icono { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; color: var(--acento); background: rgba(77, 255, 154, .1); box-shadow: inset 0 0 0 1px rgba(77, 255, 154, .25); }
+
+/* Llamadas: la pieza principal, verde brillante solido con onda de voz real */
+html.viaje .servicio--llamadas { grid-column: span 2; grid-row: span 2; justify-content: flex-end; gap: 14px; min-height: 430px; color: #04210f; background: var(--acento); box-shadow: 0 34px 70px -34px rgba(77, 255, 154, .8); overflow: hidden; }
+html.viaje .servicio--llamadas:hover { box-shadow: 0 40px 80px -30px rgba(77, 255, 154, .95); }
+html.viaje .servicio--llamadas h3 { font-size: clamp(2rem, 1.2rem + 2.6vw, 3.3rem); }
+html.viaje .servicio--llamadas p { color: #04210f; font-size: 1.05rem; }
+html.viaje .servicio--llamadas .precio { align-self: flex-start; margin-top: 6px; padding: 12px 18px; border-radius: 999px; color: var(--acento); background: #04210f; }
+html.viaje .servicio__vivo { position: absolute; top: clamp(20px, 2.4vw, 30px); left: clamp(22px, 2.4vw, 32px); display: inline-flex; align-items: center; gap: 9px; padding: 8px 14px 8px 12px; border-radius: 999px; color: #04210f; background: rgba(4, 33, 15, .1); font-size: .82rem; font-weight: 700; letter-spacing: .02em; }
+html.viaje .servicio__vivo b { font-variant-numeric: tabular-nums; }
+html.viaje .servicio__punto { width: 9px; height: 9px; border-radius: 50%; background: #e5484d; box-shadow: 0 0 0 4px rgba(229, 72, 77, .22); }
+html.viaje .onda { position: absolute; top: 34%; left: clamp(22px, 2.4vw, 32px); width: calc(100% - 2 * clamp(22px, 2.4vw, 32px)); max-width: none; height: clamp(70px, 9vw, 120px); fill: #04210f; opacity: .9; translate: 0 -50%; }
+
+/* las otras: 2x2 junto a la principal y NFC como franja ancha abajo */
+html.viaje .servicios .servicio--nfc { grid-column: 1 / -1; display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; align-items: center; column-gap: 18px; }
+html.viaje .servicios .servicio--nfc h3 { margin: 0; white-space: nowrap; }
+html.viaje .servicios .servicio--nfc p { margin: 0; max-width: none; }
+html.viaje .servicios .servicio--nfc .precio { grid-column: auto; margin: 0; padding: 0; white-space: nowrap; justify-self: end; }
+
+@media (max-width: 1060px) {
+  html.viaje .servicios__mosaico { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html.viaje .servicio--llamadas { grid-column: 1 / -1; grid-row: auto; min-height: 380px; }
+}
+
+/* Sobre verde brillante el texto no lleva la sombra negra general (se veia sucio). */
+html.viaje .dia__total--con, html.viaje .dia__total--con *, html.viaje .servicio--llamadas, html.viaje .servicio--llamadas * { text-shadow: none; }
+@media (min-width: 861px) {
+  html.viaje .servicios .servicio--nfc > .servicio__icono { grid-area: 1 / 1; }
+  html.viaje .servicios .servicio--nfc > h3 { grid-area: 1 / 2; }
+  html.viaje .servicios .servicio--nfc > p { grid-area: 1 / 3; }
+  html.viaje .servicios .servicio--nfc > .precio { grid-area: 1 / 4; }
+}
+
+/* ───────── NITIDEZ Y ORDEN (7-dic: "mejora la nitidez de los textos, que cuadre todo") ───────── */
+html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; }
+/* En la hoja el fondo es solido: fuera la sombra negra difuminada que ensuciaba cada letra. */
+html.viaje .hoja h1, html.viaje .hoja h2, html.viaje .hoja h3, html.viaje .hoja p, html.viaje .hoja li, html.viaje .hoja summary,
+html.viaje .hoja span, html.viaje .hoja strong, html.viaje .hoja a, html.viaje .hoja time, html.viaje .hoja b, html.viaje .pie * { text-shadow: none; }
+html.viaje .hoja { --texto-suave: #d3e6da; --gris: #a9c2b3; }
+html.viaje .hoja h2 { letter-spacing: -0.03em; }
+/* Mismo ritmo para todas: sin pantallas completas a medio llenar. */
+html.viaje .hoja > section, html.viaje .hoja > .pin-spacer > section { min-height: 0; padding-block: clamp(56px, 5.6vw, 84px); }
+html.viaje .hoja .servicios > .contenedor { padding-top: 0; }
+html.viaje .hoja > section[data-escena], html.viaje .hoja > .pin-spacer > section[data-escena] { min-height: 100svh; }
+html.viaje .hoja > section:first-of-type, html.viaje .hoja > .hoja__radar ~ .pin-spacer:first-of-type > section { padding-top: clamp(96px, 10vw, 150px); }
+@media (max-width: 860px) { html.viaje .hoja > section, html.viaje .hoja > .pin-spacer > section { padding-block: 64px; } html.viaje .hoja > section:first-of-type { padding-top: 76px; } }
+
+/* ───────── ASI ATIENDE TU AGENTE: consola de llamada en vivo (7-dic) ─────────
+   Llamada real con lo que el agente HACE por dentro (chips) y la comanda tal como llega a la tableta. */
+.consola { --c-ia: #0f3a25; display: grid; gap: 12px; padding: 16px; border-radius: 26px; background: var(--hoja-panel, #071c12); box-shadow: inset 0 0 0 1px var(--hoja-linea, rgba(77,255,154,.16)), 0 40px 80px -40px rgba(0, 0, 0, .85); }
+.consola__cabeza { display: grid; grid-template-columns: 44px 1fr auto; align-items: center; gap: 12px; padding: 4px 6px 12px; border-bottom: 1px solid var(--hoja-linea, rgba(77,255,154,.16)); }
+.consola__foto { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px var(--acento); }
+.consola__quien { display: grid; margin: 0; line-height: 1.2; }
+.consola__quien strong { font-size: 1rem; }
+.consola__quien span { color: #a9c2b3; font-size: .8rem; }
+.consola__vivo { display: inline-flex; align-items: center; gap: 8px; margin: 0; padding: 6px 12px; border-radius: 999px; color: var(--blanco); background: rgba(229, 72, 77, .14); font-size: .8rem; font-weight: 600; }
+.consola__vivo i { width: 8px; height: 8px; border-radius: 50%; background: #ff5a5f; box-shadow: 0 0 0 3px rgba(255, 90, 95, .25); }
+.consola__vivo b { font-variant-numeric: tabular-nums; }
+.consola__charla { display: grid; gap: 7px; margin: 0; padding: 2px 4px; list-style: none; }
+.turno { display: grid; justify-items: end; gap: 5px; }
+.turno p { max-width: 82%; margin: 0; padding: 9px 13px; border-radius: 16px 16px 4px 16px; color: #04210f; background: #eaf6ee; font-size: .95rem; line-height: 1.38; }
+.turno--ia { justify-items: start; }
+.turno--ia p { border-radius: 16px 16px 16px 4px; color: var(--blanco); background: var(--c-ia); box-shadow: inset 0 0 0 1px rgba(77, 255, 154, .18); }
+.accion { display: inline-flex; align-items: center; gap: 7px; margin-left: 6px; padding: 4px 10px 4px 8px; border-radius: 999px; color: var(--acento); background: rgba(77, 255, 154, .1); font-size: .76rem; font-weight: 600; letter-spacing: .01em; }
+.accion .icono { width: 13px; height: 13px; }
+.accion b { color: var(--blanco); }
+.accion--alerta { color: #ffc46b; background: rgba(255, 196, 107, .1); }
+.comanda { margin-top: 4px; padding: 14px 16px 12px; border-radius: 18px; color: #04210f; background: var(--acento); box-shadow: 0 22px 44px -24px rgba(77, 255, 154, .8); }
+.comanda * { text-shadow: none !important; }
+.comanda__cabeza { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 0 0 8px; font-size: .8rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.comanda__cabeza { flex-wrap: wrap; }
+.comanda__cabeza b { white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; color: var(--acento); background: #04210f; font-size: .72rem; letter-spacing: .02em; text-transform: none; }
+.comanda__cabeza svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.comanda__lista { display: grid; gap: 3px; margin: 0; padding: 0 0 8px; list-style: none; border-bottom: 1.5px dashed rgba(4, 33, 15, .35); }
+.comanda__lista li { display: grid; grid-template-columns: 26px 1fr auto; align-items: baseline; font-size: .92rem; font-weight: 600; }
+.comanda__lista span { font-variant-numeric: tabular-nums; font-weight: 800; }
+.comanda__lista small { font-weight: 500; opacity: .75; }
+.comanda__lista em, .comanda__lista i { font-style: normal; font-variant-numeric: tabular-nums; }
+.comanda__total { display: flex; justify-content: space-between; align-items: baseline; margin: 7px 0 4px; font-weight: 700; }
+.comanda__total strong { font-family: 'Unbounded', sans-serif; font-size: 1.35rem; }
+.comanda__datos { margin: 0; font-size: .82rem; line-height: 1.4; opacity: .9; }
+@media (min-width: 861px) and (max-height: 980px) {
+  .llamada .llamada__rejilla { align-items: center; }
+  .consola { gap: 8px; padding: 12px; margin-top: 40px; }
+  .consola__cabeza { padding-bottom: 8px; }
+  .comanda__total { margin: 4px 0 2px; }
+  .comanda__total strong { font-size: 1.15rem; }
+  .consola__charla { gap: 5px; }
+  .turno p { padding: 7px 12px; font-size: .88rem; line-height: 1.32; }
+  .accion { font-size: .72rem; padding: 3px 9px 3px 7px; }
+  .comanda { padding: 10px 14px 9px; }
+  .comanda__lista li { font-size: .85rem; }
+  .comanda__datos { font-size: .76rem; }
+}
+@media (max-width: 860px) {
+  .consola { padding: 12px; border-radius: 22px; }
+  .turno p { max-width: 90%; font-size: .92rem; }
+  .consola__quien span { font-size: .74rem; }
+}
+/* Escenas fijas (se quedan en pantalla mientras avanza la llamada): todo debe caber en una pantalla. */
+@media (min-width: 861px) { html.viaje .hoja section[data-escena] { padding-block: 108px 24px; } }
+
+/* ───────── MENOS RUIDO (7-dic: "hay varias abrumaciones") ───────── */
+/* Si la pagina ya cierra con su llamado ("Que la siguiente llamada..."), el del pie sobraba. */
+body:has(.cierre) .pie__banda { display: none; }
+/* La resena principal pesaba demasiado. */
+html.viaje .resena--grande p { font-size: clamp(1.4rem, 1rem + 1.5vw, 2.4rem); line-height: 1.2; max-width: 30ch; }
+/* Titulo del inicio en compu: firme pero sin seis renglones gigantes. */
+@media (min-width: 861px) { .hero h1.hero__eslogan { font-size: clamp(2rem, .9rem + 2.5vw, 3.35rem); max-width: 18ch; } }

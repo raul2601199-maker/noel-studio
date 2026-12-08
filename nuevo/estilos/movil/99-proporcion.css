@@ -22,7 +22,7 @@
   h3 { font-size: 1.08rem; line-height: 1.25; }
   .hero .hero__eslogan { font-size: clamp(2.05rem, 9.6vw, 2.75rem); line-height: 1.06; }
   .hero__sub { font-size: 1rem; line-height: 1.5; margin-block: 14px 20px; }
-  main > section:not(.hero), .linea-servicio { padding-block: 64px; border-top: 0; }
+  main > section:not(.hero), .hoja > section, .linea-servicio { padding-block: 64px; border-top: 0; }
   .problema__columnas, .llamada__texto, .planes__intro, .voces__nota, .linea-servicio__cabeza p, .creativos__lista p { font-size: .97rem; color: var(--texto-suave); }
   .problema__columnas { gap: 14px; margin-top: 22px; }
   .lista-simple { gap: 9px; margin-block: 18px 24px; font-size: .97rem; }

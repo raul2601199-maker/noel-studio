@@ -72,7 +72,8 @@
   });
 
   // Se esconde donde estorbaria con formularios y controles principales.
-  const zonas = ['#contacto', '#prueba'].map((selector) => document.querySelector(selector)).filter(Boolean);
+  // 7-dic: tambien en el inicio, el cierre y el pie (ahi tapaba botones y sumaba ruido).
+  const zonas = ['#contacto', '#prueba', 'main > section:first-child', '.cierre', '.pie'].map((selector) => document.querySelector(selector)).filter(Boolean);
   const visibles = new Set();
   const vigia = new IntersectionObserver((entradas) => {
     entradas.forEach((entrada) => {

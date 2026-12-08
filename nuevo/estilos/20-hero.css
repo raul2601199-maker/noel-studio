@@ -33,3 +33,7 @@
 .hero__h1 { margin: 0 0 18px; font-family: inherit; font-size: .8rem; font-weight: 700; letter-spacing: .14em; line-height: 1.5; text-transform: uppercase; color: var(--acento); text-wrap: pretty; max-width: none; text-shadow: none; }
 .hero .hero__eslogan { font-family: 'Unbounded', sans-serif; font-weight: 700; letter-spacing: -0.025em; line-height: 1.08; text-wrap: balance; color: var(--blanco); text-shadow: 0 1px 18px rgba(0, 0, 0, .9); }
 @media (max-width: 860px) { .hero__h1 { font-size: .72rem; margin-bottom: 12px; } }
+
+/* 7-dic: el H1 grande ahora es la frase de busqueda (mas larga que el eslogan): un poco mas chica */
+.hero h1.hero__eslogan { font-size: clamp(2.1rem, 1rem + 3vw, 3.9rem); max-width: 19ch; }
+@media (max-width: 860px) { .hero h1.hero__eslogan { font-size: clamp(1.75rem, 8vw, 2.3rem); max-width: none; } }

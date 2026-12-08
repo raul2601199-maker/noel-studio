@@ -52,7 +52,7 @@ PAGINAS = {
         "titulo": "Agente de llamadas con IA en Chihuahua | Noel Studio",
         "descripcion": "Un agente con voz natural contesta el teléfono de tu negocio, informa, toma pedidos y te deja el recado por escrito. Escucha las voces y revisa los planes.",
         "icono": "phone",
-        "cabecera": ("Llamadas con IA", "Tu teléfono contesta al primer timbre.", "Tu agente de IA atiende, informa y te deja cada recado por escrito, aunque tú estés ocupado."),
+        "cabecera": ("Llamadas con IA", "Agente de llamadas con IA en Chihuahua", "Tu teléfono contesta al primer timbre. Tu agente de IA atiende, informa y te deja cada recado por escrito, aunque tú estés ocupado."),
         "secciones": ["llamada", "voces", "giros", "planes", "proceso", "preguntas"],
         "temas": ["agentes", "general"],
     },
@@ -60,7 +60,7 @@ PAGINAS = {
         "titulo": "WhatsApp automático con IA en Chihuahua | Noel Studio",
         "descripcion": "Un agente de inteligencia artificial responde dudas, aparta citas y toma pedidos por el WhatsApp de tu negocio, las 24 horas. Planes desde 1,799 pesos al mes.",
         "icono": "message-circle",
-        "cabecera": ("WhatsApp automático", "Cada mensaje recibe respuesta.", "Responde con la información de tu negocio y te avisa cuando alguien quiere comprar."),
+        "cabecera": ("WhatsApp automático", "WhatsApp automático con IA en Chihuahua", "Cada mensaje recibe respuesta. Responde con la información de tu negocio y te avisa cuando alguien quiere comprar."),
         "secciones": ["chat-whatsapp", "whatsapp", "proceso", "preguntas", "cierre"],
         "temas": ["agentes", "general"],
         "cierre": "Que ningún mensaje se quede sin respuesta.",
@@ -70,7 +70,7 @@ PAGINAS = {
         "titulo": "Páginas web en Chihuahua | Noel Studio",
         "descripcion": "Páginas web para negocios en Chihuahua desde 4,500 pesos: hechas desde cero, con tienda y terminal de pago, correo profesional y presencia en Google.",
         "icono": "globe",
-        "cabecera": ("Páginas web", "Tu negocio, bien presentado en internet.", "Páginas hechas desde cero, rápidas y listas para que Google las encuentre."),
+        "cabecera": ("Páginas web", "Páginas web en Chihuahua", "Tu negocio, bien presentado en internet. Páginas hechas desde cero, rápidas y listas para que Google las encuentre."),
         "secciones": ["portafolio", "web", "resenas", "preguntas", "cierre"],
         "temas": ["web", "general"],
         "cierre": "Tu próxima página puede ser esta.",
@@ -83,7 +83,7 @@ PAGINAS = {
         "titulo": "Menú digital con pedidos por WhatsApp en Chihuahua | Noel Studio",
         "descripcion": "Convierte tu menú en PDF o QR en una página donde tus clientes eligen, suman y te mandan el pedido completo a tu WhatsApp. Menú Básico desde 3,500 pesos y Menú Pro con panel y caja desde 5,500 pesos.",
         "icono": "utensils-crossed",
-        "cabecera": ("Menú digital", "Que tu menú también tome pedidos.", "Tus clientes eligen, suman y te mandan el pedido completo a tu WhatsApp. Sin apps de reparto ni comisiones."),
+        "cabecera": ("Menú digital", "Menú digital con pedidos por WhatsApp en Chihuahua", "Que tu menú también tome pedidos. Tus clientes eligen, suman y te mandan el pedido completo a tu WhatsApp. Sin apps de reparto ni comisiones."),
         "secciones": ["menu-digital", "preguntas", "cierre"],
         "temas": ["menu", "general"],
         "cierre": "Que tu menú venda solo.",
@@ -96,7 +96,7 @@ PAGINAS = {
         "titulo": "Videos y diseño para negocios en Chihuahua | Noel Studio",
         "descripcion": "Videos para Reels y TikTok, video corporativo, diseño para campañas, logo, marca, catálogos y menús para negocios de Chihuahua. Precios desde 800 pesos.",
         "icono": "clapperboard",
-        "cabecera": ("Estudio creativo", "Piezas que hacen que se detengan a verte.", "Videos, diseño y marca para que tu negocio se vea profesional en redes."),
+        "cabecera": ("Estudio creativo", "Videos y diseño para negocios en Chihuahua", "Piezas que hacen que se detengan a verte. Videos, diseño y marca para que tu negocio se vea profesional en redes."),
         "secciones": ["creativos", "cierre"],
         "cierre": "Hagamos que tu negocio se vea.",
         "cierre_boton": "Cotizar mi pieza",
@@ -107,7 +107,7 @@ PAGINAS = {
         "titulo": "Tarjetas y soportes NFC para negocios | Noel Studio Chihuahua",
         "descripcion": "Soportes de mesa y tarjetas de reseñas con NFC y QR, diseñados con tu marca en Chihuahua. Un toque abre tu WhatsApp, tu menú o tu perfil de Google.",
         "icono": "nfc",
-        "cabecera": ("Tarjetas NFC", "Un toque y tu cliente ya está contigo.", "Acercan el celular y se abre tu WhatsApp, tu menú o tus reseñas de Google."),
+        "cabecera": ("Tarjetas NFC", "Tarjetas y soportes NFC en Chihuahua", "Un toque y tu cliente ya está contigo. Acercan el celular y se abre tu WhatsApp, tu menú o tus reseñas de Google."),
         "secciones": ["nfc", "preguntas", "cierre"],
         "temas": ["nfc", "general"],
         "cierre": "Que cada mesa te traiga un cliente.",
@@ -120,7 +120,7 @@ PAGINAS = {
         "titulo": "Contacto | Noel Studio Chihuahua",
         "descripcion": "Habla con Raúl de Noel Studio por WhatsApp, correo o agenda una visita a tu negocio. Agentes de IA, páginas web y diseño en Chihuahua, México.",
         "icono": "mail",
-        "cabecera": ("Contacto", "Hablemos de tu negocio.", "Escríbeme por WhatsApp o déjame tus datos. Te digo qué te conviene y cuánto cuesta."),
+        "cabecera": ("Contacto", "Hablemos de tu negocio en Chihuahua.", "Escríbeme por WhatsApp o déjame tus datos. Te digo qué te conviene y cuánto cuesta."),
         "secciones": ["agenda", "contacto", "raul", "preguntas"],
         "temas": ["agentes", "web", "general"],
         "pie": "¿Listo para empezar?",
@@ -232,7 +232,9 @@ def main(publicar=False):
         antes = antes.replace(f'href="{archivo}"', f'href="{archivo}" aria-current="page"')
         partes = [cabecera(datos["cabecera"], datos.get("icono", "sparkles"))] if "cabecera" in datos else []
         partes += [filtrar(leer(RAIZ / "secciones" / f"{n}.html"), datos) for n in datos["secciones"]]
-        principal = "\n".join(partes)
+        # 7-dic: todo lo que sigue a la primera seccion va en UNA hoja continua que sube sobre el inicio
+        # (fondo con auroras, puntos y aros sin cortes entre secciones).
+        principal = partes[0] + '\n<div class="hoja">\n' + "\n".join(partes[1:]) + "\n</div>" if len(partes) > 1 else "\n".join(partes)
         despues = "\n".join(leer(RAIZ / "secciones" / f"{n}.html") for n in COMUNES_DESPUES)
         cuerpo = antes + '\n<main id="principal">\n' + principal + "\n</main>\n" + despues
         pagina = plantilla.replace("{{CUERPO}}", cuerpo)

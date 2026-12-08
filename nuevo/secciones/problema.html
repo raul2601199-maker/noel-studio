@@ -13,53 +13,91 @@
   ╚══════╝   ╚═╝    ╚═════╝ ╚═════╝ ╚═╝ ╚═════╝
   ──────── by Raúl · Chihuahua, MX ────────
 -->
+<!-- "La misma noche, dos finales": cada llamada contada dos veces, sin agente y con agente de IA. -->
 <section class="problema" data-mundo="lectura">
-  <div class="contenedor problema__rejilla">
-    <div>
+  <div class="contenedor">
+    <header class="problema__cabeza">
       <h2 data-aparece>Mismas llamadas, mismo día. <em>Otro resultado.</em></h2>
-      <p class="problema__texto">Es hora pico, estás atendiendo o ya cerraste. Suena el teléfono y nadie alcanza. Esa llamada no deja rastro: no sabes quién era ni qué quería, y ese cliente <strong>se va con el de al lado.</strong></p>
-      <ol class="pasos-mini" aria-label="Cómo funciona">
-        <li><span>{{ICONO:phone}}</span>Te llaman</li>
-        <li><span>{{ICONO:mic}}</span>Contesta tu agente de IA</li>
-        <li><span>{{ICONO:tablet}}</span>Llega a tu tableta</li>
-      </ol>
-    </div>
-    <div class="dia" aria-label="El mismo día de un restaurante, sin agente y con agente de IA">
-      <div class="dia__marcador">
-        <p class="dia__total dia__total--sin"><b>0 de 4</b><span>Contestadas sin agente</span><i class="dia__puntos" aria-hidden="true"><i><svg viewBox="0 0 16 16"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></svg></i><i><svg viewBox="0 0 16 16"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></svg></i><i><svg viewBox="0 0 16 16"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></svg></i><i><svg viewBox="0 0 16 16"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></svg></i></i>Se fueron 2 reservaciones, 1 pedido y 1 duda.</p>
-        <p class="dia__total dia__total--con"><b>4 de 4</b><span>Contestadas con agente de IA</span><i class="dia__puntos" aria-hidden="true"><i><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3L12.5 5"/></svg></i><i><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3L12.5 5"/></svg></i><i><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3L12.5 5"/></svg></i><i><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3L12.5 5"/></svg></i></i>Todas atendidas, aunque dos entraron al mismo tiempo.</p>
-      </div>
-      <div class="dia__tabla">
-        <p class="dia__cabeza" aria-hidden="true"><span>Hora</span><span>Sin agente</span><span>Con agente de IA</span></p>
-        <ol>
-        <li class="dia__fila">
-          <time>1:42 p.m.</time>
-          <p class="dia__sin"><svg class="marca-x" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>Perdida</p>
-          <p class="dia__con"><svg class="marca-v" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg><span><strong>Mesa para 4</strong> reservada</span></p>
-        </li>
-          <li class="dia__juntas">
-            <p class="dia__aviso">{{ICONO:phone}}Dos llamadas a la vez</p>
-            <ol>
-              <li class="dia__fila">
-                <time>2:05 p.m.</time>
-                <p class="dia__sin"><svg class="marca-x" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>Perdida</p>
-                <p class="dia__con"><svg class="marca-v" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg><span><strong>Pedido para llevar</strong> 2 platillos</span></p>
-              </li>
-              <li class="dia__fila">
-                <time>2:05 p.m.</time>
-                <p class="dia__sin"><svg class="marca-x" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>Ocupado</p>
-                <p class="dia__con"><svg class="marca-v" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg><span><strong>Duda resuelta</strong> «¿Hasta qué hora abren?»</span></p>
-              </li>
-            </ol>
-          </li>
-        <li class="dia__fila">
-          <time>8:10 p.m.</time>
-          <p class="dia__sin"><svg class="marca-x" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>Perdida</p>
-          <p class="dia__con"><svg class="marca-v" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg><span><strong>Mesa para 6</strong> reservada</span></p>
-        </li>
+      <div class="problema__intro">
+        <p class="problema__texto">Es hora pico, estás atendiendo o ya cerraste. Suena el teléfono y nadie alcanza. Esa llamada no deja rastro: no sabes quién era ni qué quería, y ese cliente <strong>se va con el de al lado.</strong></p>
+        <ol class="pasos-mini" aria-label="Cómo funciona">
+          <li><span>{{ICONO:phone}}</span>Te llaman</li>
+          <li><span>{{ICONO:mic}}</span>Contesta tu agente de IA</li>
+          <li><span>{{ICONO:tablet}}</span>Llega a tu tableta</li>
         </ol>
-        <a class="dia__pie" href="#prueba"><span>¿Cómo suena tu agente? <strong>Háblale en vivo</strong></span>{{ICONO:arrow-right}}</a>
       </div>
+    </header>
+
+    <div class="noche" data-noche aria-label="La misma noche de un restaurante: sin agente y con agente de inteligencia artificial">
+      <p class="noche__titulos" aria-hidden="true">
+        <span class="noche__lado noche__lado--sin">Sin agente</span>
+        <span class="noche__lado noche__lado--con">Con agente de IA</span>
+      </p>
+
+      <ol class="noche__lista">
+        <li class="noche__fila" data-noche-fila>
+          <time class="noche__hora">1:42 p.m.</time>
+          <div class="caso caso--sin">
+            <span class="caso__icono">{{ICONO:phone-missed}}</span>
+            <p class="caso__dato">Sonó 7 veces</p>
+            <p class="caso__titulo">Nadie contestó</p>
+            <p class="caso__fin">Querían mesa para 4. Reservaron en otro lado.</p>
+          </div>
+          <div class="caso caso--con">
+            <span class="caso__icono">{{ICONO:phone-incoming}}</span>
+            <p class="caso__dato">Contestó al primer timbre</p>
+            <p class="caso__titulo">Mesa para 4 reservada</p>
+            <p class="caso__fin">Nombre, hora y teléfono ya están en tu tableta.</p>
+          </div>
+        </li>
+
+        <li class="noche__fila noche__fila--doble" data-noche-fila>
+          <time class="noche__hora">2:05 p.m.<small>2 llamadas a la vez</small></time>
+          <div class="caso caso--sin">
+            <span class="caso__icono">{{ICONO:phone-missed}}</span>
+            <p class="caso__dato">Línea ocupada</p>
+            <p class="caso__titulo">Se fueron las dos</p>
+            <p class="caso__fin">Un pedido para llevar y una duda que nadie resolvió.</p>
+          </div>
+          <div class="caso caso--con caso--par">
+            <div>
+              <span class="caso__icono">{{ICONO:phone-incoming}}</span>
+              <p class="caso__dato">Llamada 1</p>
+              <p class="caso__titulo">Pedido para llevar</p>
+              <p class="caso__fin">2 platillos, cobrado y en cocina.</p>
+            </div>
+            <div>
+              <span class="caso__icono">{{ICONO:phone-incoming}}</span>
+              <p class="caso__dato">Llamada 2, al mismo tiempo</p>
+              <p class="caso__titulo">Duda resuelta</p>
+              <p class="caso__fin">«¿Hasta qué hora abren?»</p>
+            </div>
+          </div>
+        </li>
+
+        <li class="noche__fila" data-noche-fila>
+          <time class="noche__hora">8:10 p.m.</time>
+          <div class="caso caso--sin">
+            <span class="caso__icono">{{ICONO:moon}}</span>
+            <p class="caso__dato">Ya habías cerrado</p>
+            <p class="caso__titulo">Buzón lleno</p>
+            <p class="caso__fin">Querían mesa para 6 el sábado. No volvieron a llamar.</p>
+          </div>
+          <div class="caso caso--con">
+            <span class="caso__icono">{{ICONO:phone-incoming}}</span>
+            <p class="caso__dato">Atiende aunque cierres</p>
+            <p class="caso__titulo">Mesa para 6 reservada</p>
+            <p class="caso__fin">Para el sábado. Mañana lo ves en tu tableta.</p>
+          </div>
+        </li>
+      </ol>
+
+      <div class="noche__marcador" data-noche-fila>
+        <p class="marca marca--sin"><b>0 de 4</b><span>clientes atendidos</span></p>
+        <p class="marca marca--con"><b>4 de 4</b><span>clientes atendidos</span></p>
+      </div>
+
+      <a class="noche__pie" href="#prueba"><span>¿Cómo suena tu agente? <strong>Háblale en vivo</strong></span>{{ICONO:arrow-right}}</a>
     </div>
   </div>
 </section>

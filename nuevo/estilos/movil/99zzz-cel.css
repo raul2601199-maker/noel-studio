@@ -1,0 +1,79 @@
+/*
+  ███╗   ██╗ ██████╗ ███████╗██╗
+  ████╗  ██║██╔═══██╗██╔════╝██║
+  ██╔██╗ ██║██║   ██║█████╗  ██║
+  ██║╚██╗██║██║   ██║██╔══╝  ██║
+  ██║ ╚████║╚██████╔╝███████╗███████╗
+  ╚═╝  ╚═══╝ ╚═════╝ ╚══════╝╚══════╝
+  ███████╗████████╗██╗   ██╗██████╗ ██╗ ██████╗
+  ██╔════╝╚══██╔══╝██║   ██║██╔══██╗██║██╔═══██╗
+  ███████╗   ██║   ██║   ██║██║  ██║██║██║   ██║
+  ╚════██║   ██║   ██║   ██║██║  ██║██║██║   ██║
+  ███████║   ██║   ╚██████╔╝██████╔╝██║╚██████╔╝
+  ╚══════╝   ╚═╝    ╚═════╝ ╚═════╝ ╚═╝ ╚═════╝
+  ──────── by Raúl · Chihuahua, MX ────────
+*/
+/* 7-dic (Raúl: "desde el teléfono se ve muy comprimido todo"): escala única de celular.
+   Va al final de todos los estilos para que nada viejo la pise. Valores en un solo lugar. */
+@media (max-width: 860px) {
+  :root {
+    --cel-orilla: 22px;
+    --cel-seccion: 72px;
+    --cel-texto: 1.0625rem;      /* 17 px */
+    --cel-texto-tarjeta: .98rem; /* ~15.7 px */
+    --cel-etiqueta: .76rem;      /* ~12 px, mayúsculas */
+  }
+
+  /* Orillas y ritmo */
+  .contenedor { padding-inline: var(--cel-orilla); }
+  html.viaje .hoja > section, html.viaje .hoja > .pin-spacer > section { padding-block: var(--cel-seccion); }
+  html.viaje .hoja > section:first-of-type { padding-top: calc(var(--cel-seccion) + 12px); }
+
+  /* Tipografía */
+  body { font-size: var(--cel-texto); line-height: 1.6; }
+  h2, .problema h2, .preguntas h2, .cierre h2 { font-size: clamp(1.9rem, 8.4vw, 2.4rem); line-height: 1.1; letter-spacing: -0.03em; }
+  h3 { font-size: 1.15rem; line-height: 1.25; }
+  .problema__texto, .problema__intro .problema__texto, .llamada__texto, .planes__intro, .voces__nota, .linea-servicio__cabeza p,
+  .creativos__lista p, .lista-simple, .hero__sub, .cabecera p { font-size: 1.02rem; line-height: 1.6; }
+  .hero__h1, .caso__dato, .marca span, .noche__hora small, .servicio__vivo, .estudio__etiqueta, .accion, .comanda__cabeza,
+  .noche__lado, .etiqueta { font-size: var(--cel-etiqueta); letter-spacing: .07em; }
+  .accion, .servicio__vivo, .comanda__cabeza, .etiqueta { letter-spacing: .02em; }
+
+  /* Tarjetas: más aire por dentro y entre ellas */
+  .servicio { padding: 24px 22px; gap: 12px; }
+  .servicio p, .caso__fin, .plan li, .voz__desc, .resena p, .acordeon p, .pasos p, .giros__lista p { font-size: var(--cel-texto-tarjeta); line-height: 1.55; }
+  .servicios__mosaico { gap: 14px; }
+  .caso { padding: 16px; column-gap: 12px; }
+  .caso__titulo { font-size: 1.06rem; }
+  .noche__fila { padding: 16px; gap: 10px; }
+  .noche__lista { gap: 16px; }
+  .marca { padding: 16px; }
+  .marca b { font-size: 2rem; }
+  .consola { padding: 14px; }
+  .turno p { font-size: var(--cel-texto-tarjeta); padding: 10px 14px; }
+  .comanda__lista li { font-size: .98rem; }
+
+  /* Botones cómodos para el dedo */
+  .btn { min-height: 52px; font-size: 1rem; }
+
+  /* Portafolio: pies de foto legibles */
+  .proyecto h3 { font-size: 1.08rem; }
+  .proyecto p { font-size: .92rem; }
+
+  /* Portafolio con las mismas orillas que todo lo demás */
+  .carril { padding-inline: var(--cel-orilla); gap: 14px; }
+
+  /* NFC: las 4 ventajas en una columna con texto legible (en 2x2 quedaban apretadas) */
+  .ventajas--tarjetas { grid-template-columns: 1fr !important; gap: 10px; }
+  .ventajas--tarjetas li { display: grid; grid-template-columns: 40px 1fr; column-gap: 14px; align-items: start; padding: 16px; }
+  .ventajas--tarjetas li .ventaja__icono { grid-row: span 2; }
+  .ventajas--tarjetas li strong { font-size: 1.05rem; }
+  .ventajas--tarjetas li span:last-child { font-size: var(--cel-texto-tarjeta); line-height: 1.5; }
+
+  /* Pie: enlaces en dos columnas para que no sea una tira eterna */
+  .pie nav[aria-label="Páginas"] { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 18px; }
+  .pie nav[aria-label="Páginas"] a { padding-block: 8px; }
+}
+
+/* Menos cosas flotando en celular: la barra de abajo ya trae "¿Dudas?", la pastilla sobraba. */
+@media (max-width: 860px) { .agente-boton { display: none !important; } }

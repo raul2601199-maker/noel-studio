@@ -26,16 +26,32 @@
       <a class="btn btn--solido" href="{{WA}}?text=Hola,%20quiero%20escuchar%20al%20agente%20con%20mi%20negocio">Quiero oírla con mi negocio</a>
     </div>
     <!-- Cuando exista la grabación real, agregar aquí su reproductor de audio. -->
-    <div class="charla" data-charla aria-label="Ejemplo de conversación">
-      <p class="charla__nota">Llamada de ejemplo · taquería</p>
-      <p class="globo globo--claudia">Tacos La Esquina, buenas noches. Le atiende Claudia, asistente de inteligencia artificial. ¿Es para domicilio?</p>
-      <p class="globo">Sí, cuatro de asada y dos de tripa.</p>
-      <p class="globo globo--claudia">La tripa se nos acabó por hoy. ¿Se los cambio por pastor?</p>
-      <p class="globo">Va, de pastor. Y dos cocas.</p>
-      <p class="globo globo--claudia">Cuatro de asada, dos de pastor y dos cocas: son $236 con envío. ¿A qué dirección se lo llevamos?</p>
-      <p class="globo">Aldama 1420, Centro, portón negro. Pago en efectivo, de 500.</p>
-      <p class="globo globo--claudia">Listo, le llevamos cambio de $264. Llega en unos 35 minutos. ¡Provecho!</p>
-      <p class="recado"><strong>Pedido en tu tableta</strong> 4 asada · 2 pastor · 2 cocas · Aldama 1420, Centro · efectivo, cambio de $264</p>
+    <div class="consola" data-charla aria-label="Ejemplo de llamada de un cliente a una taquería">
+      <div class="consola__cabeza">
+        <img class="consola__foto" src="voces/fotos/claudia.jpg" alt="" width="44" height="44" loading="lazy" decoding="async">
+        <p class="consola__quien"><strong>Claudia</strong><span>Agente de IA · Tacos La Esquina</span></p>
+        <p class="consola__vivo"><i aria-hidden="true"></i>En llamada <b>02:14</b></p>
+      </div>
+      <ol class="consola__charla">
+        <li class="turno turno--ia"><p>Tacos La Esquina, buenas noches. Le atiende Claudia. ¿Es para domicilio?</p></li>
+        <li class="turno"><p>Sí, cuatro de asada y dos de tripa.</p></li>
+        <li class="turno turno--ia"><p>La tripa se nos acabó por hoy. ¿Se los cambio por pastor?</p><span class="accion accion--alerta">{{ICONO:search}}Revisó lo que hay hoy · <b>tripa agotada</b></span></li>
+        <li class="turno"><p>Va, de pastor. Y dos cocas.</p></li>
+        <li class="turno turno--ia"><p>Cuatro de asada, dos de pastor y dos cocas: son $236 con envío. ¿A qué dirección?</p><span class="accion">{{ICONO:calculator}}Sumó la cuenta · <b>$236</b></span></li>
+        <li class="turno"><p>Aldama 1420, Centro, portón negro. Pago con 500.</p></li>
+        <li class="turno turno--ia"><p>Listo, le llevamos cambio de $264. Llega en unos 35 minutos. ¡Provecho!</p><span class="accion">{{ICONO:banknote}}Calculó el cambio · <b>$264</b></span></li>
+      </ol>
+      <div class="comanda" role="group" aria-label="Pedido que llega a tu tableta">
+        <p class="comanda__cabeza"><span>Comanda #1047 · Domicilio</span><b><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg>Llegó a tu tableta</b></p>
+        <ul class="comanda__lista">
+          <li><span>4</span><i>Asada</i><em>$96</em></li>
+          <li><span>2</span><i>Pastor <small>· cambió tripa</small></i><em>$40</em></li>
+          <li><span>2</span><i>Coca</i><em>$60</em></li>
+          <li><span></span><i>Envío</i><em>$40</em></li>
+        </ul>
+        <p class="comanda__total"><span>Total</span><strong>$236</strong></p>
+        <p class="comanda__datos">Aldama 1420, Centro · portón negro<br>Efectivo: paga con $500 · <b>cambio $264</b></p>
+      </div>
     </div>
   </div>
 </section>

@@ -44,10 +44,28 @@
   ledCtx.fillStyle = halo;
   ledCtx.fillRect(0, 0, 64, 64);
 
+  // 7-dic ("sigue trabandose"): las 36 luces de un aro se pintan UNA vez en este sello y cada aro
+  // cercano solo lo copia escalado (antes eran ~650 dibujos por cuadro; ahora ~18).
+  const sello = document.createElement('canvas');
+  const SELLO = 1024, R0 = 440;
+  function armarSello() {
+    sello.width = sello.height = SELLO;
+    const s = sello.getContext('2d');
+    s.clearRect(0, 0, SELLO, SELLO);
+    s.globalCompositeOperation = 'lighter';
+    const t = (0.9 / RADIO) * R0;
+    for (let f = 0; f < focos; f++) {
+      const a = (f / focos) * Math.PI * 2;
+      s.drawImage(led, SELLO / 2 + Math.cos(a) * R0 - t / 2, SELLO / 2 + Math.sin(a) * R0 - t / 2, t, t);
+    }
+  }
+  let reduccion = 1;
+
   function ajustar() {
+    if (primera) document.documentElement.style.setProperty('--tapa', Math.min(0, innerHeight - primera.offsetHeight) + 'px');
     const movil = innerWidth < 861;
     // 7-dic: en celular a 1x (las luces son difusas, no se nota) = la mitad de pixeles que pintar.
-    const escala = Math.min(devicePixelRatio || 1, movil ? 1 : 2);
+    const escala = Math.min(devicePixelRatio || 1, movil ? 1 : 1.5) * reduccion;
     ancho = innerWidth;
     alto = lienzo.clientHeight;
     sombra = null;
@@ -62,6 +80,7 @@
     // Mismo tunel que en computadora: con menos luces por aro se veian bolitas sueltas.
     aros = 42;
     focos = 36;
+    armarSello();
     chispas = Array.from({ length: movil ? 40 : 70 }, () => ({
       angulo: Math.random() * Math.PI * 2,
       radio: 5 + Math.random() * (RADIO - 6),
@@ -94,21 +113,34 @@
   // 7-dic (Raul: "en el hero es muy bueno, pero pasando otras secciones abruma"): fuera del inicio
   // el tunel se CALMA: deja de girar y de avanzar con el scroll, baja su luz y se queda quieto.
   // calma = 0 en el inicio, 1 cuando ya se paso (sube suave en 0.7 pantallas).
-  const calmaDe = () => Math.max(0, Math.min(1, (scrollY - alto * 0.45) / (alto * 0.7)));
+  // 7-dic (Raul: efecto "hoja que sube"): el inicio se queda fijo con su tunel vivo y la siguiente
+  // seccion sube encima. Ya no se oscurece nada; solo se deja de pintar cuando la hoja lo tapo.
+  const calmaDe = () => 0;
+  const primera = document.querySelector('main > section');
+  const tapado = () => primera && scrollY >= primera.offsetHeight + 4;
+  // En cuanto se empieza a bajar, los aros se congelan (la hoja sube sobre una imagen quieta) y
+  // cuando la hoja tapa el inicio el lienzo se APAGA (visibility: hidden = el navegador ni lo compone).
+  const congelado = () => scrollY > 24;
+  let oculto = false;
+  function vigilar() {
+    const tapa = tapado();
+    if (tapa !== oculto) { oculto = tapa; lienzo.style.visibility = tapa ? 'hidden' : ''; }
+  }
+  addEventListener('scroll', vigilar, { passive: true });
   let calma = 0;
 
   function dibujar(tiempo) {
     fuerza += (metaFuerza - fuerza) * 0.05;
     velo += (metaVelo - velo) * 0.05;
     calma += (calmaDe() - calma) * 0.12;
-    const luz = Math.min(1.15, fuerza + velocidad * 0.25) * (1 - calma * 0.72);
+    const luz = Math.min(1.15, fuerza + velocidad * 0.25);
     ctx.save();
     ctx.globalAlpha = 1;
     ctx.globalCompositeOperation = 'source-over';
     ctx.fillStyle = '#030305';
     ctx.fillRect(0, 0, ancho, alto);
     // En telefono el tunel arranca arriba y baja al centro con el scroll.
-    const inicio = Math.max(0, 1 - scrollY / (alto * 0.7));
+    const inicio = 1 /* el inicio ya no se va: el tunel siempre nace detras del circulo */;
     if (inicio > 0 && orbeVivo) {
       const caja = orbeVivo.getBoundingClientRect();
       metaX = caja.left + caja.width / 2;
@@ -143,11 +175,11 @@
       });
 
       if (profundidad < lejos * 0.42) {
-        const tamano = Math.max(6, 0.9 * p.zoom);
         const brillo = vista * luz * (0.55 + corrida * 0.45);
-        for (let f = 0; f < focos; f++) {
-          const angulo = (f / focos) * Math.PI * 2;
-          punto(p.x + Math.cos(angulo) * radio, p.y + Math.sin(angulo) * radio, tamano, brillo);
+        if (brillo > 0.015) {
+          const k = radio / R0;
+          ctx.globalAlpha = Math.min(1, brillo);
+          ctx.drawImage(sello, p.x - (SELLO / 2) * k, p.y - (SELLO / 2) * k, SELLO * k, SELLO * k);
         }
       }
 
@@ -186,7 +218,7 @@
     ctx.save();
     ctx.globalAlpha = 1;
     if (ancho < 861) {
-      const inicio = Math.max(0, 1 - scrollY / (alto * 0.7));
+      const inicio = 1 /* el inicio ya no se va: el tunel siempre nace detras del circulo */;
       ctx.fillStyle = 'rgba(3,3,5,' + (0.34 * (1 - inicio)) + ')';
       ctx.fillRect(0, 0, ancho, alto);
       if (inicio > 0) {
@@ -205,7 +237,7 @@
       }
       ctx.fillStyle = sombra;
       ctx.fillRect(0, 0, ancho, alto);
-      ctx.fillStyle = 'rgba(3,3,5,' + Math.min(0.85, velo + calma * 0.2) + ')';
+      ctx.fillStyle = 'rgba(3,3,5,' + velo + ')';
       ctx.fillRect(0, 0, ancho, alto);
     }
     ctx.restore();
@@ -216,12 +248,10 @@
   let ultimo = 0, costo = 0, medidos = 0, lento = false, deriva = 0, antes = 0, quieto = 0;
   function ciclo(tiempo) {
     requestAnimationFrame(ciclo);
-    if (document.hidden || (lento && tiempo - ultimo < 30)) return;
+    if (document.hidden) return;
     // Ya calmado y sin cambios de luz: no se vuelve a pintar (cero trabajo mientras la gente lee).
-    const objetivo = calmaDe();
-    const asentado = objetivo === 1 && calma > 0.995 && Math.abs(metaFuerza - fuerza) < 0.004 && Math.abs(metaVelo - velo) < 0.004 && velocidad < 0.001;
-    if (asentado && quieto > 2) { antes = tiempo; return; }
-    quieto = asentado ? quieto + 1 : 0;
+    // Fuera del inicio el lienzo ya es negro (opacidad 0): no se pinta nada, cero trabajo.
+    if (congelado()) { antes = tiempo; return; }
     const paso = antes ? Math.min(64, tiempo - antes) : 16;
     antes = tiempo;
     ultimo = tiempo;
@@ -234,7 +264,8 @@
     dibujar(tiempo);
     if (medidos < 40) {
       costo += performance.now() - t0;
-      if (++medidos === 40 && costo / 40 > 9) lento = true;
+      // Si un cuadro cuesta mas de 9 ms, baja la resolucion del fondo (sigue a 60 cuadros, fluido).
+      if (++medidos === 40 && costo / 40 > 9 && reduccion === 1) { reduccion = 0.7; ajustar(); }
     }
   }
 
@@ -269,6 +300,8 @@
 
   window.NSViaje = {
     mundo(nombre) {
+      // El tunel solo se ve en el inicio: siempre con su luz plena (las demas secciones van en la hoja).
+      nombre = 'pleno';
       const mundo = MUNDOS[nombre];
       if (!mundo) return;
       metaFuerza = mundo.luz;

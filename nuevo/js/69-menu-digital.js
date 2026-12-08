@@ -594,7 +594,7 @@
   new IntersectionObserver(function (es) {
     visible = es[0].isIntersecting;
     if (visible) { trazar(); if (!reloj) reloj = setInterval(llegaUno, 10000); }
-    else if (reloj) { clearInterval(reloj); reloj = null; }
+    else { if (reloj) { clearInterval(reloj); reloj = null; } pastilla.hidden = true; } // 7-dic: al salir del demo el aviso se va (antes quedaba sobre el pie)
   }, { threshold: .2 }).observe($('[data-md-escena]'));
 
   if (anima && window.ScrollTrigger) {

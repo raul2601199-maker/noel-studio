@@ -15,7 +15,7 @@
 */
 /* Orden del telefono: ninguna seccion mide una pantalla si su contenido no la llena. */
 @media (max-width: 860px) {
-  main > section:not(.hero),
+  main > section:not(.hero), .hoja > section,
   .problema, .llamada, .giros, .proceso, .portafolio, .raul, .preguntas {
     display: block;
     min-height: 0 !important;
