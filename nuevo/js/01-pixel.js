@@ -16,7 +16,13 @@
 // 7-dic (auditoria): el script de Meta pesa ~210 KB y ponia una cookie de terceros al abrir.
 // Ahora carga con la primera señal de una persona real (scroll, toque, mouse o tecla), como hacen
 // las paginas rapidas; la visita se cuenta igual, solo unos instantes despues.
+// 8-dic: las visitas de Raul no cuentan. Abrir una vez noelstudioweb.com/?yo=1 en cada aparato (?yo=0 lo quita).
+try {
+  var nsYo = /[?&]yo=([01])/.exec(location.search);
+  if (nsYo) nsYo[1] === '1' ? localStorage.setItem('ns_yo', '1') : localStorage.removeItem('ns_yo');
+} catch (e) {}
 (function () {
+  try { if (localStorage.getItem('ns_yo') === '1') return; } catch (e) {}
   var EVENTOS = ['scroll', 'pointerdown', 'pointermove', 'touchstart', 'keydown', 'wheel'];
   var listo = false;
   // Ojo (7-dic, "se traba al hacer scroll"): la primera interaccion casi siempre ES el scroll, y cargar
