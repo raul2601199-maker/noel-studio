@@ -213,7 +213,7 @@ def cabecera(datos, icono):
 VERSION = str(int(__import__("time").time()))
 
 
-SITIO = "https://noelstudioweb.com/"
+SITIO = "https://noelsolutions.mx/"
 # Carpetas que la pagina usa y que se copian al publicar en la raiz.
 CARPETAS = ["fuentes", "voces", "creativos", "nfc"]
 

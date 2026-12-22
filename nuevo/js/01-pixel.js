@@ -16,7 +16,7 @@
 // 7-dic (auditoria): el script de Meta pesa ~210 KB y ponia una cookie de terceros al abrir.
 // Ahora carga con la primera señal de una persona real (scroll, toque, mouse o tecla), como hacen
 // las paginas rapidas; la visita se cuenta igual, solo unos instantes despues.
-// 8-dic: las visitas de Raul no cuentan. Abrir una vez noelstudioweb.com/?yo=1 en cada aparato (?yo=0 lo quita).
+// 8-dic: las visitas de Raul no cuentan. Abrir una vez noelsolutions.mx/?yo=1 en cada aparato (?yo=0 lo quita).
 try {
   var nsYo = /[?&]yo=([01])/.exec(location.search);
   if (nsYo) nsYo[1] === '1' ? localStorage.setItem('ns_yo', '1') : localStorage.removeItem('ns_yo');

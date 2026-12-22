@@ -1,7 +1,7 @@
-# .htaccess de noelstudioweb.com (Hostinger: LiteSpeed/Apache + CDN hcdn)
+# .htaccess de noelsolutions.mx (Hostinger: LiteSpeed/Apache + CDN hcdn)
 # Hace 5 cosas, cada una dentro de <IfModule> para que, si un modulo
 # no existe, esa parte simplemente se ignore y el sitio siga en pie:
-#   1. www.noelstudioweb.com  -> https://noelstudioweb.com (301)
+#   1. www.noelsolutions.mx  -> https://noelsolutions.mx (301)
 #   2. /creativos y /creativos/ -> /creativos.html (301); /nfc y /nfc/ -> /tarjetas-nfc.html (301).
 #      Los archivos de dentro (creativos/x.webp, nfc/x.webp) se siguen sirviendo normal.
 #   3. /llamadas, /whatsapp, /contacto... (sin .html) muestran la pagina .html si existe.
@@ -15,17 +15,17 @@ ErrorDocument 404 /404.html
   RewriteEngine On
 
   # 1. www -> sin www (siempre https)
-  RewriteCond %{HTTP_HOST} ^www\.noelstudioweb\.com$ [NC]
-  RewriteRule ^(.*)$ https://noelstudioweb.com/$1 [R=301,L]
+  RewriteCond %{HTTP_HOST} ^www\.noelsolutions\.mx$ [NC]
+  RewriteRule ^(.*)$ https://noelsolutions.mx/$1 [R=301,L]
 
   # 2. Carpetas de medios que se llaman igual que una pagina
-  RewriteRule ^creativos/?$ https://noelstudioweb.com/creativos.html [R=301,L]
-  RewriteRule ^nfc/?$ https://noelstudioweb.com/tarjetas-nfc.html [R=301,L]
+  RewriteRule ^creativos/?$ https://noelsolutions.mx/creativos.html [R=301,L]
+  RewriteRule ^nfc/?$ https://noelsolutions.mx/tarjetas-nfc.html [R=301,L]
 
   # 3a. /llamadas/ (con barra final) -> /llamadas (301), para que las rutas relativas no se rompan
   RewriteCond %{REQUEST_FILENAME} !-d
   RewriteCond %{DOCUMENT_ROOT}/$1.html -f
-  RewriteRule ^([A-Za-z0-9_-]+(?:/[A-Za-z0-9_-]+)*)/$ https://noelstudioweb.com/$1 [R=301,L]
+  RewriteRule ^([A-Za-z0-9_-]+(?:/[A-Za-z0-9_-]+)*)/$ https://noelsolutions.mx/$1 [R=301,L]
 
   # 3b. URL sin .html -> pagina .html (reescritura interna, la URL no cambia)
   RewriteCond %{REQUEST_FILENAME} !-d
