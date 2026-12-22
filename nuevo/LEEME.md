@@ -1,4 +1,4 @@
-# Noel Studio: página nueva
+# Noel Solutions: página nueva
 
 1. Edita una sección en `secciones/`, su diseño en `estilos/` o su movimiento en `js/`.
 2. Corre `python3 construir.py`.

@@ -4,12 +4,12 @@
 #  ██║╚██╗██║██║   ██║██╔══╝  ██║
 #  ██║ ╚████║╚██████╔╝███████╗███████╗
 #  ╚═╝  ╚═══╝ ╚═════╝ ╚══════╝╚══════╝
-#  ███████╗████████╗██╗   ██╗██████╗ ██╗ ██████╗
-#  ██╔════╝╚══██╔══╝██║   ██║██╔══██╗██║██╔═══██╗
-#  ███████╗   ██║   ██║   ██║██║  ██║██║██║   ██║
-#  ╚════██║   ██║   ██║   ██║██║  ██║██║██║   ██║
-#  ███████║   ██║   ╚██████╔╝██████╔╝██║╚██████╔╝
-#  ╚══════╝   ╚═╝    ╚═════╝ ╚═════╝ ╚═╝ ╚═════╝
+#  ███████╗ ██████╗ ██╗     ██╗   ██╗████████╗██╗ ██████╗ ███╗   ██╗███████╗
+#  ██╔════╝██╔═══██╗██║     ██║   ██║╚══██╔══╝██║██╔═══██╗████╗  ██║██╔════╝
+#  ███████╗██║   ██║██║     ██║   ██║   ██║   ██║██║   ██║██╔██╗ ██║███████╗
+#  ╚════██║██║   ██║██║     ██║   ██║   ██║   ██║██║   ██║██║╚██╗██║╚════██║
+#  ███████║╚██████╔╝███████╗╚██████╔╝   ██║   ██║╚██████╔╝██║ ╚████║███████║
+#  ╚══════╝ ╚═════╝ ╚══════╝ ╚═════╝    ╚═╝   ╚═╝ ╚═════╝ ╚═╝  ╚═══╝╚══════╝
 #  ──────── by Raúl · Chihuahua, MX ────────
 """Une las secciones y genera index.html, sitio.css y sitio.js.
 
@@ -29,7 +29,7 @@ DATOS = {
     "BASE": "../",  # Al publicar en la raíz del sitio, cambiar a ""
     "TEL": "614 225 1419",
     "WA": "https://wa.me/526142251419",
-    "CORREO": "contacto.noelstudio@gmail.com",
+    "CORREO": "contacto.noelsolutions@gmail.com",
     "ANIO": "2026",
     # Llave pública de Retell (empieza con public_key_). Sin llave, el botón se oculta.
     "RETELL_LLAVE": os.environ.get("RETELL_LLAVE", "public_key_fbd8d71501f324c5a6b9c"),
@@ -43,13 +43,13 @@ COMUNES_ANTES = ["nav"]
 COMUNES_DESPUES = ["pie", "movil-barra", "agente"]
 PAGINAS = {
     "index.html": {
-        "titulo": "Agentes de IA para llamadas y WhatsApp | Noel Studio Chihuahua",
+        "titulo": "Agentes de IA para llamadas y WhatsApp | Noel Solutions Chihuahua",
         "descripcion": "Agentes de inteligencia artificial que contestan las llamadas y el WhatsApp de tu negocio, además de páginas web, videos y tarjetas NFC. Chihuahua, México.",
         "secciones": ["hero", "problema", "servicios", "voces", "portafolio", "resenas", "cierre"],
         "cierre": "Que la siguiente llamada sí se conteste.",
     },
     "llamadas.html": {
-        "titulo": "Agente de llamadas con IA en Chihuahua | Noel Studio",
+        "titulo": "Agente de llamadas con IA en Chihuahua | Noel Solutions",
         "descripcion": "Un agente con voz natural contesta el teléfono de tu negocio, informa, toma pedidos y te deja el recado por escrito. Escucha las voces y revisa los planes.",
         "icono": "phone",
         "cabecera": ("Llamadas con IA", "Agente de llamadas con IA en Chihuahua", "Tu teléfono contesta al primer timbre. Tu agente de IA atiende, informa y te deja cada recado por escrito, aunque tú estés ocupado."),
@@ -57,7 +57,7 @@ PAGINAS = {
         "temas": ["agentes", "general"],
     },
     "whatsapp.html": {
-        "titulo": "WhatsApp automático con IA en Chihuahua | Noel Studio",
+        "titulo": "WhatsApp automático con IA en Chihuahua | Noel Solutions",
         "descripcion": "Un agente de inteligencia artificial responde dudas, aparta citas y toma pedidos por el WhatsApp de tu negocio, las 24 horas. Planes desde 1,799 pesos al mes.",
         "icono": "message-circle",
         "cabecera": ("WhatsApp automático", "WhatsApp automático con IA en Chihuahua", "Cada mensaje recibe respuesta. Responde con la información de tu negocio y te avisa cuando alguien quiere comprar."),
@@ -67,7 +67,7 @@ PAGINAS = {
         "cierre_texto": "Lo armo con la información de tu negocio para que lo pruebes antes de pagar.",
     },
     "paginas-web.html": {
-        "titulo": "Páginas web en Chihuahua | Noel Studio",
+        "titulo": "Páginas web en Chihuahua | Noel Solutions",
         "descripcion": "Páginas web para negocios en Chihuahua desde 4,500 pesos: hechas desde cero, con tienda y terminal de pago, correo profesional y presencia en Google.",
         "icono": "globe",
         "cabecera": ("Páginas web", "Páginas web en Chihuahua", "Tu negocio, bien presentado en internet. Páginas hechas desde cero, rápidas y listas para que Google las encuentre."),
@@ -80,7 +80,7 @@ PAGINAS = {
         "pie": "¿Listo para empezar?",
     },
     "menu-digital.html": {
-        "titulo": "Menú digital con pedidos por WhatsApp en Chihuahua | Noel Studio",
+        "titulo": "Menú digital con pedidos por WhatsApp en Chihuahua | Noel Solutions",
         "descripcion": "Convierte tu menú en PDF o QR en una página donde tus clientes eligen, suman y te mandan el pedido completo a tu WhatsApp. Menú Básico desde 3,500 pesos y Menú Pro con panel y caja desde 5,500 pesos.",
         "icono": "utensils-crossed",
         "cabecera": ("Menú digital", "Menú digital con pedidos por WhatsApp en Chihuahua", "Que tu menú también tome pedidos. Tus clientes eligen, suman y te mandan el pedido completo a tu WhatsApp. Sin apps de reparto ni comisiones."),
@@ -93,7 +93,7 @@ PAGINAS = {
         "sin_desvanecer": True,
     },
     "creativos.html": {
-        "titulo": "Videos y diseño para negocios en Chihuahua | Noel Studio",
+        "titulo": "Videos y diseño para negocios en Chihuahua | Noel Solutions",
         "descripcion": "Videos para Reels y TikTok, video corporativo, diseño para campañas, logo, marca, catálogos y menús para negocios de Chihuahua. Precios desde 800 pesos.",
         "icono": "clapperboard",
         "cabecera": ("Estudio creativo", "Videos y diseño para negocios en Chihuahua", "Piezas que hacen que se detengan a verte. Videos, diseño y marca para que tu negocio se vea profesional en redes."),
@@ -104,7 +104,7 @@ PAGINAS = {
         "pie": "¿Listo para empezar?",
     },
     "tarjetas-nfc.html": {
-        "titulo": "Tarjetas y soportes NFC para negocios | Noel Studio Chihuahua",
+        "titulo": "Tarjetas y soportes NFC para negocios | Noel Solutions Chihuahua",
         "descripcion": "Soportes de mesa y tarjetas de reseñas con NFC y QR, diseñados con tu marca en Chihuahua. Un toque abre tu WhatsApp, tu menú o tu perfil de Google.",
         "icono": "nfc",
         "cabecera": ("Tarjetas NFC", "Tarjetas y soportes NFC en Chihuahua", "Un toque y tu cliente ya está contigo. Acercan el celular y se abre tu WhatsApp, tu menú o tus reseñas de Google."),
@@ -117,8 +117,8 @@ PAGINAS = {
         "pie": "¿Listo para empezar?",
     },
     "contacto.html": {
-        "titulo": "Contacto | Noel Studio Chihuahua",
-        "descripcion": "Habla con Raúl de Noel Studio por WhatsApp, correo o agenda una visita a tu negocio. Agentes de IA, páginas web y diseño en Chihuahua, México.",
+        "titulo": "Contacto | Noel Solutions Chihuahua",
+        "descripcion": "Habla con Raúl de Noel Solutions por WhatsApp, correo o agenda una visita a tu negocio. Agentes de IA, páginas web y diseño en Chihuahua, México.",
         "icono": "mail",
         "cabecera": ("Contacto", "Hablemos de tu negocio en Chihuahua.", "Escríbeme por WhatsApp o déjame tus datos. Te digo qué te conviene y cuánto cuesta."),
         "secciones": ["agenda", "contacto", "raul", "preguntas"],
@@ -314,10 +314,10 @@ def main(publicar=False):
         # Paginas viejas: mandan a su equivalente nuevo para no perder visitas ni Google.
         for viejo, nuevo in {"agentes-ia.html": "llamadas.html", "portafolio.html": "index.html#portafolio"}.items():
             (destino / viejo).write_text(
-                f'<!doctype html><html lang="es-MX"><head><meta charset="utf-8"><title>Noel Studio</title>'
+                f'<!doctype html><html lang="es-MX"><head><meta charset="utf-8"><title>Noel Solutions</title>'
                 f'<link rel="canonical" href="{SITIO}{nuevo.split("#")[0].replace("index.html", "")}">'
                 f'<meta http-equiv="refresh" content="0; url={nuevo}"></head>'
-                f'<body><a href="{nuevo}">Ir a Noel Studio</a></body></html>\n',
+                f'<body><a href="{nuevo}">Ir a Noel Solutions</a></body></html>\n',
                 encoding="utf-8",
             )
         print(f"Publicado en la raiz: {len(PAGINAS)} páginas + sitemap + redirecciones.")

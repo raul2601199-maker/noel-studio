@@ -1,4 +1,4 @@
-//  ──────── Noel Studio · by Raúl · Chihuahua, MX ────────
+//  ──────── Noel Solutions · by Raúl · Chihuahua, MX ────────
 // "La misma noche, dos finales": cada fila aparece al entrar a la pantalla
 // (primero lo que se pierde, luego lo que atiende el agente). Sin movimiento si se pide menos animación.
 // 8-dic v2: "Mismo dia, dos finales". Un switch cambia el resultado de las mismas 4 llamadas.

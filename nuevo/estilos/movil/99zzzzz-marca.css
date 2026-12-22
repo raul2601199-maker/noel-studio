@@ -1,0 +1,28 @@
+/*
+███╗   ██╗ ██████╗ ███████╗██╗
+████╗  ██║██╔═══██╗██╔════╝██║
+██╔██╗ ██║██║   ██║█████╗  ██║
+██║╚██╗██║██║   ██║██╔══╝  ██║
+██║ ╚████║╚██████╔╝███████╗███████╗
+╚═╝  ╚═══╝ ╚═════╝ ╚══════╝╚══════╝
+███████╗ ██████╗ ██╗     ██╗   ██╗████████╗██╗ ██████╗ ███╗   ██╗███████╗
+██╔════╝██╔═══██╗██║     ██║   ██║╚══██╔══╝██║██╔═══██╗████╗  ██║██╔════╝
+███████╗██║   ██║██║     ██║   ██║   ██║   ██║██║   ██║██╔██╗ ██║███████╗
+╚════██║██║   ██║██║     ██║   ██║   ██║   ██║██║   ██║██║╚██╗██║╚════██║
+███████║╚██████╔╝███████╗╚██████╔╝   ██║   ██║╚██████╔╝██║ ╚████║███████║
+╚══════╝ ╚═════╝ ╚══════╝ ╚═════╝    ╚═╝   ╚═╝ ╚═════╝ ╚═╝  ╚═══╝╚══════╝
+──────── by Raúl · Chihuahua, MX ────────
+*/
+/* "NOEL SOLUTIONS" es mas largo que el nombre anterior: aqui se le hace lugar en el menu. */
+@media (min-width: 861px) and (max-width: 1040px) {
+  .nav__ligas { gap: 0; }
+  .nav__ligas a { padding-inline: 6px; font-size: .84rem; white-space: nowrap; }
+  .nav__marca { font-size: .78rem; }
+}
+@media (max-width: 379px) {
+  .nav { padding-left: 10px; gap: 6px; }
+  .nav__marca { font-size: .66rem; gap: 6px; }
+  .nav__marca .icono { width: 17px; height: 21px; }
+  .nav__accion { padding-inline: 11px; font-size: .84rem; }
+  .nav__accion .icono { display: none; }
+}

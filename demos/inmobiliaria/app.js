@@ -1,5 +1,5 @@
 /* =========================================================
-   DEMO · Sitio para inmobiliaria de terrenos — Noel Studio
+   DEMO · Sitio para inmobiliaria de terrenos — Noel Solutions
    Todo el catálogo sale de terrenos.json.
    Para cambiar precios NO se toca este archivo.
    ========================================================= */

@@ -1,6 +1,6 @@
 {
-  "name": "Noel Studio",
-  "short_name": "Noel Studio",
+  "name": "Noel Solutions",
+  "short_name": "Noel Solutions",
   "description": "Agentes de inteligencia artificial para llamadas y WhatsApp, páginas web, diseño y tarjetas NFC para negocios. Chihuahua, México.",
   "lang": "es-MX",
   "start_url": "/",
@@ -20,7 +20,7 @@
       "type": "image/png"
     },
     {
-      "src": "assets/icon-512.png",
+      "src": "assets/icon-maskable.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"

@@ -1,4 +1,4 @@
-/* NOEL STUDIO — JavaScript compartido por todas las páginas.
+/* NOEL SOLUTIONS — JavaScript compartido por todas las páginas.
    Sacado del index el 23-ago-2026 (reestructura a 5 páginas).
    Debe tolerar que en una página falten secciones: todo acceso al DOM va con guarda. */
 
@@ -105,7 +105,7 @@ function initGsapAnimations() {
   // El desplazamiento a las secciones lo maneja el CSS (scroll-behavior + scroll-padding-top).
 
   // INTRO DEL HERO — secuencia en 2 tiempos:
-  //   1) Las letras NOEL STUDIO aparecen desvanecidas y borrosas, y se vuelven nítidas y potentes.
+  //   1) Las letras NOEL SOLUTIONS aparecen desvanecidas y borrosas, y se vuelven nítidas y potentes.
   //   2) Cuando las letras ya están firmes, entra TODO lo demás del hero (etiqueta, subtítulo, logo, redes).
   // Usamos fromTo porque el estado inicial (opacity 0) ya viene del CSS .has-gsap.
   if (reduceMotion) {
@@ -427,7 +427,7 @@ function redDeSeguridadContenido() {
       rescatados++;
     }
   });
-  if (rescatados) console.warn('[Noel Studio] Red de seguridad: ' + rescatados + ' elementos rescatados.');
+  if (rescatados) console.warn('[Noel Solutions] Red de seguridad: ' + rescatados + ' elementos rescatados.');
 }
 
 function initAfterLoad() {
@@ -436,9 +436,9 @@ function initAfterLoad() {
   } catch (err) {
     // Si las animaciones truenan, quitamos la marca: todo vuelve a verse al instante.
     document.documentElement.classList.remove('has-gsap');
-    console.warn('[Noel Studio] Animaciones desactivadas por un error, contenido intacto:', err);
+    console.warn('[Noel Solutions] Animaciones desactivadas por un error, contenido intacto:', err);
   }
-  try { initLenis(); } catch (err) { console.warn('[Noel Studio] Scroll suave desactivado:', err); }
+  try { initLenis(); } catch (err) { console.warn('[Noel Solutions] Scroll suave desactivado:', err); }
 
   // Segunda red, por si nada tronó pero aun así algo se quedó escondido.
   setTimeout(redDeSeguridadContenido, 4000);

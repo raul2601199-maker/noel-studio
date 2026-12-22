@@ -1,5 +1,5 @@
 /*
-  ███╗   ██╗ ██████╗ ███████╗██╗        NOEL STUDIO
+  ███╗   ██╗ ██████╗ ███████╗██╗        NOEL SOLUTIONS
   ──────── by Raúl · Chihuahua, MX ────────
 */
 // La onda de voz de la tarjeta de llamadas solo corre cuando se ve.

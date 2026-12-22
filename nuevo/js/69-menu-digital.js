@@ -4,15 +4,15 @@
 //  ██║╚██╗██║██║   ██║██╔══╝  ██║
 //  ██║ ╚████║╚██████╔╝███████╗███████╗
 //  ╚═╝  ╚═══╝ ╚═════╝ ╚══════╝╚══════╝
-//  ███████╗████████╗██╗   ██╗██████╗ ██╗ ██████╗
-//  ██╔════╝╚══██╔══╝██║   ██║██╔══██╗██║██╔═══██╗
-//  ███████╗   ██║   ██║   ██║██║  ██║██║██║   ██║
-//  ╚════██║   ██║   ██║   ██║██║  ██║██║██║   ██║
-//  ███████║   ██║   ╚██████╔╝██████╔╝██║╚██████╔╝
-//  ╚══════╝   ╚═╝    ╚═════╝ ╚═════╝ ╚═╝ ╚═════╝
+//  ███████╗ ██████╗ ██╗     ██╗   ██╗████████╗██╗ ██████╗ ███╗   ██╗███████╗
+//  ██╔════╝██╔═══██╗██║     ██║   ██║╚══██╔══╝██║██╔═══██╗████╗  ██║██╔════╝
+//  ███████╗██║   ██║██║     ██║   ██║   ██║   ██║██║   ██║██╔██╗ ██║███████╗
+//  ╚════██║██║   ██║██║     ██║   ██║   ██║   ██║██║   ██║██║╚██╗██║╚════██║
+//  ███████║╚██████╔╝███████╗╚██████╔╝   ██║   ██║╚██████╔╝██║ ╚████║███████║
+//  ╚══════╝ ╚═════╝ ╚══════╝ ╚═════╝    ╚═╝   ╚═╝ ╚═════╝ ╚═╝  ╚═══╝╚══════╝
 //  ──────── by Raúl · Chihuahua, MX ────────
 // Menú digital: el cliente arma su pedido en el celular y el pedido llega al
-// panel de Noel Studio (comandas, disponibilidad, resultados, agente, usuarios).
+// panel de Noel Solutions (comandas, disponibilidad, resultados, agente, usuarios).
 (function () {
   var raiz = document.querySelector('[data-menu-demo]');
   if (!raiz) return;
@@ -247,7 +247,7 @@
     var cierra = function () {
       cont.textContent = pesos(esp); dif.textContent = '$0 · cuadra'; dif.parentNode.classList.add('cuadra');
       var tk = $('[data-md-ticket80]');
-      tk.textContent = 'CRUJI. · CENTRO\nCORTE DE CAJA ' + hora() + '\n--------------------------\nFondo inicial        ' + pesos(caja.fondo) + '\nEfectivo           ' + pesos(caja.efectivo) + '\nTarjeta            ' + pesos(caja.tarjeta) + '\nTransferencia        ' + pesos(caja.transferencia) + '\nRetiros             −' + pesos(caja.retiros) + '\nIngresos            +' + pesos(caja.ingresos) + '\n--------------------------\nDebe haber         ' + pesos(esp) + '\nContado            ' + pesos(esp) + '\nDiferencia              $0\n\nCaja por Noel Studio';
+      tk.textContent = 'CRUJI. · CENTRO\nCORTE DE CAJA ' + hora() + '\n--------------------------\nFondo inicial        ' + pesos(caja.fondo) + '\nEfectivo           ' + pesos(caja.efectivo) + '\nTarjeta            ' + pesos(caja.tarjeta) + '\nTransferencia        ' + pesos(caja.transferencia) + '\nRetiros             −' + pesos(caja.retiros) + '\nIngresos            +' + pesos(caja.ingresos) + '\n--------------------------\nDebe haber         ' + pesos(esp) + '\nContado            ' + pesos(esp) + '\nDiferencia              $0\n\nCaja por Noel Solutions';
       tk.hidden = false;
       if (anima) g.fromTo(tk, { clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0% 0)', duration: 1.4, ease: 'steps(16)' });
     };

@@ -1,11 +1,11 @@
 # Demo · Sitio para inmobiliaria de terrenos
 
-Muestra de Noel Studio para vender sitios a inmobiliarias que venden lotes
+Muestra de Noel Solutions para vender sitios a inmobiliarias que venden lotes
 con financiamiento propio.
 
 ## Todo es ficticio
 Asesor, desarrollos, precios y ubicaciones son inventados. El WhatsApp que
-lleva es el de Noel Studio (614 225 1419), para que quien la pruebe escriba
+lleva es el de Noel Solutions (614 225 1419), para que quien la pruebe escriba
 directo contigo.
 
 ## Qué enseña
