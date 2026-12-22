@@ -94,3 +94,21 @@
   .animado__video { max-width: 360px; width: 100%; margin-inline: auto; }
   .animado__video video { border-radius: 20px; }
 }
+
+/* Galería de videos animados (verticales, con controles). En celular se deslizan de lado. */
+.galvid { margin-top: clamp(56px, 7vw, 110px); }
+.galvid__rejilla { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(18px, 2.4vw, 32px); margin-top: 28px; }
+.galvid__item { margin: 0; }
+.galvid__item video { display: block; width: 100%; height: auto !important; min-height: 0 !important; aspect-ratio: 9 / 16; object-fit: cover; background: #0e0f15; border-radius: 24px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12), 0 26px 60px -30px rgba(0, 0, 0, .9); }
+.galvid__item figcaption { display: flex; flex-direction: column; gap: 4px; margin-top: 14px; }
+.galvid__item figcaption strong { color: var(--texto, #fff); font-size: 1.05rem; }
+.galvid__item figcaption span { color: var(--texto-suave); font-size: .95rem; }
+@media (max-width: 760px) {
+  .galvid__rejilla { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 14px; margin-inline: calc(var(--orilla, 22px) * -1); padding: 0 var(--orilla, 22px) 8px; }
+  .galvid__item { flex: 0 0 72vw; max-width: 300px; scroll-snap-align: center; }
+  .galvid__item video { border-radius: 18px; }
+}
+
+/* Sección de video en Llamadas y WhatsApp (reusa .animado) */
+.video-historia { padding-block: clamp(48px, 7vw, 110px); }
+.video-historia .animado { margin-top: 0; }

@@ -53,7 +53,7 @@ PAGINAS = {
         "descripcion": "Un agente con voz natural contesta el teléfono de tu negocio, informa, toma pedidos y te deja el recado por escrito. Escucha las voces y revisa los planes.",
         "icono": "phone",
         "cabecera": ("Llamadas con IA", "Agente de llamadas con IA en Chihuahua", "Tu teléfono contesta al primer timbre. Tu agente de IA atiende, informa y te deja cada recado por escrito, aunque tú estés ocupado."),
-        "secciones": ["llamada", "voces", "giros", "planes", "proceso", "preguntas"],
+        "secciones": ["llamada", "video-llamada", "voces", "giros", "planes", "proceso", "preguntas"],
         "temas": ["agentes", "general"],
     },
     "whatsapp.html": {
@@ -61,7 +61,7 @@ PAGINAS = {
         "descripcion": "Un agente de inteligencia artificial responde dudas, aparta citas y toma pedidos por el WhatsApp de tu negocio, las 24 horas. Planes desde 1,799 pesos al mes.",
         "icono": "message-circle",
         "cabecera": ("WhatsApp automático", "WhatsApp automático con IA en Chihuahua", "Cada mensaje recibe respuesta. Responde con la información de tu negocio y te avisa cuando alguien quiere comprar."),
-        "secciones": ["chat-whatsapp", "whatsapp", "proceso", "preguntas", "cierre"],
+        "secciones": ["chat-whatsapp", "video-whatsapp", "whatsapp", "proceso", "preguntas", "cierre"],
         "temas": ["agentes", "general"],
         "cierre": "Que ningún mensaje se quede sin respuesta.",
         "cierre_texto": "Lo armo con la información de tu negocio para que lo pruebes antes de pagar.",
